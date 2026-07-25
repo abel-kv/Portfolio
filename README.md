@@ -1,77 +1,49 @@
-# Portfolio Repository
+# Abel K Varughese — Personal Portfolio
 
-This repository contains a TanStack Start + Vite app that redirects the site root to a standalone portfolio site stored in `public/portfolio`.
+Welcome to my personal portfolio repository! I'm an **Integrated MCA student** with hands-on experience in AI/ML, Data Science, Data Analytics, and Full-Stack Development. I'm passionate about building intelligent systems and modern, user-friendly web applications.
 
-The portfolio itself is a static HTML/CSS/JavaScript project, while the app shell exists to serve and preview it inside the full repository.
+## 🚀 About Me
+- **Current Education:** Integrated MCA at Saintgits College of Engineering, Kottayam, Kerala.
+- **Interests:** Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Full-Stack Development, UI/UX Design.
+- **Email:** abelkvarughese100@email.com
+- **LinkedIn:** [linkedin.com/in/abel-k-varughese](https://linkedin.com/in/abel-k-varughese)
+- **GitHub:** [github.com/abel-kv](https://github.com/abel-kv)
 
-## Overview
+## 💻 Tech Stack
+- **Languages:** Python, TypeScript, JavaScript, C, C++, HTML, CSS, PHP, SQL
+- **Frameworks & Libraries:** React, Vite, Node.js, .NET / ASP.NET, Bootstrap
+- **AI / ML:** Machine Learning, Deep Learning, Natural Language Processing, Computer Vision
+- **Data & BI:** Power BI, Tableau, Pandas, NumPy, Data Analysis
+- **Databases:** MySQL, PostgreSQL, MongoDB, SQL Server
+- **Tools:** Git, Docker, Postman, Vercel
 
-- Main app: TanStack Start with file-based routing
-- Portfolio entry point: `public/portfolio/index.html`
-- Root route: `src/routes/index.tsx` redirects to the portfolio page
-- Styling and interactivity for the portfolio live in `public/portfolio/css/style.css` and `public/portfolio/js/script.js`
+## 📂 Featured Projects
+- **[Rapid Aid Network System (RANS)](https://github.com/abel-kv/RANS.git)** - A comprehensive emergency management system.
+- **[TrustMed](https://github.com/abel-kv/TrusMed)** - A medical record system ensuring data security and transparency.
+- **[CloudCodex — Cloud-Based IDE](https://github.com/abel-kv/CloudCodex)** - A full-stack, browser-based IDE supporting code execution across 11 languages in isolated Docker containers.
+- **[TraceFund](https://github.com/abel-kv/TraceFund.git)** - A transparent and secure fund tracking application that enables clear visibility into financial transactions and allocations.
 
-## Tech Stack
+## 💼 Professional Experience
+- **AI/ML Intern** @ Shristi Innovative
+- **Data Science Intern** @ NextGen Pro
+- **Data Analyst Intern** @ NextGen Pro
 
-- React 19
-- TanStack Start / TanStack Router
-- Vite
-- Tailwind CSS 4
-- TypeScript
-- Static HTML, CSS, and JavaScript for the portfolio pages
+## 🏆 Certifications
+- **Infosys:** Intro to NLP & AI, Intro to Robotic Process Automation, Intro to Deep Learning & Data Science, Computer Vision 101.
+- **IBM:** IBM Cloud Essentials V3, SQL and Relational Databases 101, Introduction to Cloud.
+- **IIT Bombay:** Bootstrap Training.
 
-## Project Structure
+---
 
-```text
-.
-├── public/
-│   └── portfolio/
-│       ├── index.html
-│       ├── assets/
-│       ├── css/
-│       └── js/
-└── src/
-    ├── routes/
-    │   ├── __root.tsx
-    │   └── index.tsx
-    ├── components/
-    ├── lib/
-    └── styles.css
-```
+### 🛠️ Running the Portfolio Locally
+This project uses Vite and TanStack Start as a wrapper to serve the standalone portfolio located in `public/portfolio`.
 
-## Getting Started
-
-1. Install dependencies.
-
+1. Install dependencies:
    ```bash
-   bun install
+   npm install
    ```
-
-2. Start the development server.
-
+2. Start the development server:
    ```bash
-   bun run dev
+   npm run dev
    ```
-
-3. Open the app in the browser and it will redirect to the portfolio at `/portfolio/index.html`.
-
-## Available Scripts
-
-- `bun run dev` - start the local development server
-- `bun run build` - create a production build
-- `bun run preview` - preview the production build locally
-- `bun run lint` - run ESLint across the repository
-- `bun run format` - format the codebase with Prettier
-
-## Working On The Portfolio
-
-- Update the visible content in `public/portfolio/index.html`.
-- Adjust layout and styling in `public/portfolio/css/style.css`.
-- Edit portfolio interactions in `public/portfolio/js/script.js`.
-- Replace or add static assets in `public/portfolio/assets/`.
-
-## Notes
-
-- `src/routes/routeTree.gen.ts` is generated and should not be edited by hand.
-- The app route in `src/routes/index.tsx` intentionally redirects to the static portfolio so the portfolio is what users see first.
-- If you add new route files under `src/routes/`, they will become available automatically through file-based routing.
+3. Open `http://localhost:8080/` in your browser.
