@@ -1,44 +1,102 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { CommandPalette } from "@/components/portfolio/CommandPalette";
+import { HeroSection } from "@/components/portfolio/HeroSection";
+import { AboutSection } from "@/components/portfolio/AboutSection";
+import { ServicesSection } from "@/components/portfolio/ServicesSection";
+import { SkillsSection } from "@/components/portfolio/SkillsSection";
+import { ProjectShowcase } from "@/components/portfolio/ProjectShowcase";
+import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
+import { ContactStudio } from "@/components/portfolio/ContactStudio";
+import { ScrollBackground, ScrollProgressBar } from "@/components/portfolio/ScrollEffects";
+import { ScrollKineticStrip } from "@/components/portfolio/ScrollKineticStrip";
+import { PROFILE, type ProjectItem } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aditya Sharma | MCA Student Portfolio" },
+      { title: "Abel K Varughese — AI/ML Engineer & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of an MCA student showcasing skills, projects, education and certifications.",
+          "Portfolio of Abel K Varughese — Integrated MCA student building AI/ML systems, full-stack cloud platforms, and data intelligence dashboards.",
       },
-      { property: "og:title", content: "Aditya Sharma | MCA Student Portfolio" },
+      {
+        property: "og:title",
+        content: "Abel K Varughese — AI/ML Engineer & Full-Stack Developer",
+      },
       {
         property: "og:description",
         content:
-          "Portfolio of an MCA student showcasing skills, projects, education and certifications.",
+          "Integrated MCA student building AI/ML systems, full-stack cloud platforms, and data intelligence dashboards.",
       },
     ],
   }),
-  component: Index,
+  component: PortfolioPage,
 });
 
-// The portfolio is a standalone HTML5/CSS3/JS + Bootstrap 5 site served from
-// /public/portfolio. Redirect the app root to it so the preview shows the portfolio.
-function Index() {
+function PortfolioPage() {
+  const [isDark, setIsDark] = useState(true);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
   useEffect(() => {
-    window.location.replace("/portfolio/index.html");
+    const saved = window.localStorage.getItem("portfolio-theme");
+    const dark = saved ? saved === "dark" : true;
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      window.localStorage.setItem("portfolio-theme", next ? "dark" : "light");
+      return next;
+    });
+  }, []);
+
+  const copyEmail = useCallback(() => {
+    navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
+    setEmailCopied(true);
+    setTimeout(() => setEmailCopied(false), 2200);
   }, []);
 
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#f1f5f9" }}
-    >
-      <a
-        href="/portfolio/index.html"
-        className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
-      >
-        Open Portfolio
-      </a>
+    <div className="relative min-h-screen text-foreground selection:bg-primary/25 selection:text-foreground">
+      <ScrollBackground />
+      <ScrollProgressBar />
+      <Navbar
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
+
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+        onCopyEmail={copyEmail}
+        onSelectProject={setSelectedProject}
+      />
+
+      <main>
+        <HeroSection onCopyEmail={copyEmail} emailCopied={emailCopied} />
+        <ScrollKineticStrip onSelectProject={setSelectedProject} />
+        <AboutSection />
+        <ServicesSection />
+        <SkillsSection />
+        <ProjectShowcase
+          selectedProject={selectedProject}
+          onSelectProject={setSelectedProject}
+        />
+        <ExperienceSection />
+      </main>
+
+      <ContactStudio onCopyEmail={copyEmail} emailCopied={emailCopied} />
     </div>
   );
 }
