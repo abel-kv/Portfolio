@@ -181,7 +181,21 @@ export function ProjectShowcase({
                 onClick={() => onSelectProject(project)}
                 className="group h-full rounded-2xl border border-border bg-card/90 overflow-hidden flex flex-col justify-between hover:border-primary/60 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
               >
-                <ArchitectureDiagram type={project.diagramType} />
+                <div className="relative aspect-video w-full overflow-hidden border-b border-border/80 bg-background">
+                  <img
+                    src={project.thumbnail}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full border border-border/80 bg-background/85 backdrop-blur-md px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-primary font-semibold">
+                    {project.category} · {project.year}
+                  </span>
+                </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-3">
@@ -265,6 +279,10 @@ export function ProjectShowcase({
               >
                 <X className="h-4 w-4" />
               </button>
+            </div>
+
+            <div className="rounded-xl overflow-hidden border border-border">
+              <ArchitectureDiagram type={selectedProject.diagramType} />
             </div>
 
             <div className="grid grid-cols-3 gap-3">

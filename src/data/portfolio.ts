@@ -14,6 +14,7 @@ export interface ProjectItem {
   tech: string[];
   github: string;
   accentColor: string;
+  thumbnail: string;
   diagramType: "atheon" | "trustmed" | "rans" | "tracefund";
   metrics: { label: string; value: string }[];
 }
@@ -85,6 +86,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["FastAPI", "React", "TypeScript", "SQLite", "Monaco", "AI Gateway"],
     github: "https://github.com/abel-kv/Atheon",
     accentColor: "#e11d27",
+    thumbnail: "/portfolio/assets/projects/atheon.jpg",
     diagramType: "atheon",
     metrics: [
       { label: "AI Providers", value: "Groq · Gemini · OpenAI" },
@@ -113,6 +115,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React", "SHA-256", "AI Diagnostics", "RBAC", "Full-Stack"],
     github: "https://github.com/abel-kv/TrusMed",
     accentColor: "#e11d27",
+    thumbnail: "/portfolio/assets/projects/trustmed.jpg",
     diagramType: "trustmed",
     metrics: [
       { label: "Integrity", value: "SHA-256 Chain" },
@@ -123,7 +126,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "tracefund",
     code: "PRJ-03",
-    title: "Trace-Fund — Programmable Public Fund Disbursement",
+    title: "TraceFund — Programmable Public Fund Disbursement",
     tagline: "Blockchain token disbursement with real-time graph fraud detection (CBDC-aligned)",
     category: "AI & Security",
     year: "2026",
@@ -141,6 +144,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Blockchain", "Smart Contracts", "Graph Fraud Detection", "React", "Node.js"],
     github: "https://github.com/abel-kv/TraceFund.git",
     accentColor: "#e11d27",
+    thumbnail: "/portfolio/assets/projects/tracefund.jpg",
     diagramType: "tracefund",
     metrics: [
       { label: "Fraud Engine", value: "Graph Analytics" },
@@ -169,6 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Web Architecture", "SQL", "Workflow Automation", "Full-Stack"],
     github: "https://github.com/abel-kv/Rapid-Aid-network-System-RANS-",
     accentColor: "#e11d27",
+    thumbnail: "/portfolio/assets/projects/rans.jpg",
     diagramType: "rans",
     metrics: [
       { label: "Dispatch", value: "Automated Routing" },
