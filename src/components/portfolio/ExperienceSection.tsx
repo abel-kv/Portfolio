@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Award, Briefcase, GraduationCap, MapPin } from "lucide-react";
+import { Award, Briefcase, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION, INTERNSHIPS } from "@/data/portfolio";
 
 const STAGES = [
@@ -202,15 +202,28 @@ export function ExperienceSection() {
                         </ul>
                       </div>
 
-                      <div className="flex flex-wrap gap-1 pt-2 border-t border-border/60">
-                        {item.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="rounded border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[10px] text-foreground/85"
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
+                        <div className="flex flex-wrap gap-1">
+                          {item.tools.map((tool) => (
+                            <span
+                              key={tool}
+                              className="rounded border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[10px] text-foreground/85"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                        {item.certificateUrl && (
+                          <a
+                            href={item.certificateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-primary hover:underline shrink-0"
                           >
-                            {tool}
-                          </span>
-                        ))}
+                            <span>Certificate</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -288,7 +301,19 @@ export function ExperienceSection() {
                             key={cert.title}
                             className="flex items-start justify-between gap-2 text-xs border-b border-border/50 pb-1.5 last:border-b-0 last:pb-0"
                           >
-                            <span className="text-foreground/90">{cert.title}</span>
+                            {cert.certificateUrl ? (
+                              <a
+                                href={cert.certificateUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-foreground/90 hover:text-primary transition-colors"
+                              >
+                                <span>{cert.title}</span>
+                                <ExternalLink className="h-3 w-3 shrink-0 text-primary/80" />
+                              </a>
+                            ) : (
+                              <span className="text-foreground/90">{cert.title}</span>
+                            )}
                             <span className="font-mono text-[10px] text-primary shrink-0">
                               {cert.domain}
                             </span>

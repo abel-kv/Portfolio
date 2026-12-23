@@ -34,7 +34,7 @@ export function AboutSection() {
                   Across three industry internships at Shristi Innovative and NextGen
                   Pro, I&apos;ve built supervised ML pipelines, NLP chatbots, object
                   detection models, and Power BI / Tableau dashboards—alongside
-                  full-stack platforms like <strong className="text-foreground">Atheon</strong>,{" "}
+                  full-stack platforms like <strong className="text-foreground">Orcus</strong>,{" "}
                   <strong className="text-foreground">TrustMed</strong>, and{" "}
                   <strong className="text-foreground">Trace-Fund</strong>.
                 </p>

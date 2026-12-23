@@ -7,7 +7,7 @@ interface ScrollKineticStripProps {
 }
 
 const TOP_TRACK = [
-  { label: "Atheon", tag: "AI Orchestration", projectId: "atheon", icon: Cpu },
+  { label: "Orcus", tag: "AI Orchestration", projectId: "orcus", icon: Cpu },
   { label: "TrustMed", tag: "SHA-256 Health", projectId: "trustmed", icon: ShieldCheck },
   { label: "RANS", tag: "Crisis Dispatch", projectId: "rans", icon: Layers },
   { label: "TraceFund", tag: "Audit Ledger", projectId: "tracefund", icon: Database },

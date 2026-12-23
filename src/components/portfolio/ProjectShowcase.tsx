@@ -11,11 +11,11 @@ interface ProjectShowcaseProps {
 const CATEGORIES = ["All", "Systems", "AI & Security", "Full-Stack"] as const;
 
 function ArchitectureDiagram({ type }: { type: ProjectItem["diagramType"] }) {
-  if (type === "atheon") {
+  if (type === "orcus") {
     return (
       <div className="relative h-44 w-full border-b border-border/80 bg-background/85 p-4 flex flex-col justify-between overflow-hidden">
         <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground">
-          <span>ATHEON // AI-NATIVE CLOUD IDE</span>
+          <span>ORCUS // AI-NATIVE CLOUD IDE</span>
           <span className="text-primary">● MULTI-SERVICE RUNNER</span>
         </div>
         <div className="grid grid-cols-3 items-center gap-2 my-auto">

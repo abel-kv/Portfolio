@@ -15,7 +15,7 @@ export interface ProjectItem {
   github: string;
   accentColor: string;
   thumbnail: string;
-  diagramType: "atheon" | "trustmed" | "rans" | "tracefund";
+  diagramType: "orcus" | "trustmed" | "rans" | "tracefund";
   metrics: { label: string; value: string }[];
 }
 
@@ -26,6 +26,7 @@ export interface InternshipItem {
   location: string;
   duration: string;
   focus: string;
+  certificateUrl?: string;
   highlights: string[];
   tools: string[];
 }
@@ -42,7 +43,7 @@ export interface EducationItem {
 export interface CertificationGroup {
   issuer: string;
   badge: string;
-  items: { title: string; domain: string }[];
+  items: { title: string; domain: string; certificateUrl?: string }[];
 }
 
 export const PROFILE = {
@@ -66,9 +67,9 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "atheon",
+    id: "orcus",
     code: "PRJ-01",
-    title: "Atheon — AI-Native Cloud Development Platform",
+    title: "Orcus — AI-Native Cloud Development Platform",
     tagline: "Full-stack cloud IDE, Git hosting, and multi-provider AI project runner",
     category: "Systems",
     year: "2026",
@@ -84,10 +85,10 @@ export const PROJECTS: ProjectItem[] = [
       "AI project runner that analyzes manifests, installs dependencies, and streams live per-service logs with failure diagnosis",
     ],
     tech: ["FastAPI", "React", "TypeScript", "SQLite", "Monaco", "AI Gateway"],
-    github: "https://github.com/abel-kv/Atheon",
+    github: "https://github.com/abel-kv/Orcus",
     accentColor: "#e11d27",
-    thumbnail: "/portfolio/assets/projects/atheon.jpg",
-    diagramType: "atheon",
+    thumbnail: "/portfolio/assets/projects/orcus.jpg",
+    diagramType: "orcus",
     metrics: [
       { label: "AI Providers", value: "Groq · Gemini · OpenAI" },
       { label: "Backend", value: "FastAPI + SQLite" },
@@ -187,10 +188,11 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: "nextgen-da",
     role: "Data Analyst Intern",
-    company: "NextGen Pro",
-    location: "Palarivattom, Kerala",
-    duration: "2026",
+    company: "NextGen Pro Innovations and Edupark Pvt Ltd",
+    location: "Cochin, Kerala",
+    duration: "Jun 2026 · 10 Days",
     focus: "Business Intelligence",
+    certificateUrl: "/portfolio/assets/certificates/Abel_K_Varughese___Certificate.pdf",
     highlights: [
       "Performed data cleaning, transformation, and exploratory analysis using Python.",
       "Created interactive dashboards and reports using Power BI and Tableau to support data-driven decision-making.",
@@ -200,10 +202,11 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: "nextgen-ds",
     role: "Data Science Intern",
-    company: "NextGen Pro",
-    location: "Palarivattom, Kerala",
-    duration: "2025",
+    company: "NextGen Pro Innovations and Edupark Pvt Ltd",
+    location: "Cochin, Kerala",
+    duration: "Jun 2025 · 10 Days",
     focus: "NLP & Computer Vision",
+    certificateUrl: "/portfolio/assets/certificates/Datascienceintership.pdf",
     highlights: [
       "Developed and trained NLP-based chatbot applications.",
       "Built image object detection models to identify and classify objects from images.",
@@ -214,10 +217,11 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: "shristi-aiml",
     role: "AI/ML Intern",
-    company: "Shristi Innovative",
-    location: "Thiruvananthapuram, Kerala",
-    duration: "2024 · 3 Weeks",
+    company: "Srishti Innovative Computer Systems",
+    location: "Technopark, Trivandrum",
+    duration: "Jun – Jul 2024 · 3 Weeks",
     focus: "Supervised Learning",
+    certificateUrl: "/portfolio/assets/certificates/Aimlintership.pdf",
     highlights: [
       "Built Python-based machine learning models using data preprocessing and model evaluation techniques.",
       "Gained practical exposure to supervised learning algorithms and real-world AI applications.",
@@ -259,30 +263,78 @@ export const CERTIFICATIONS: CertificationGroup[] = [
     issuer: "Infosys",
     badge: "2024 · AI & Automation",
     items: [
-      { title: "Introduction to Artificial Intelligence", domain: "AI" },
-      { title: "Introduction to Deep Learning", domain: "Deep Learning" },
-      { title: "Introduction to Natural Language Processing", domain: "NLP" },
-      { title: "Introduction to Data Science", domain: "Data Science" },
-      { title: "Introduction to Robotic Process Automation", domain: "RPA" },
-      { title: "Computer Vision 101", domain: "Vision" },
+      {
+        title: "Introduction to Artificial Intelligence",
+        domain: "AI",
+        certificateUrl: "/portfolio/assets/certificates/Artificial%20Intelligence.pdf",
+      },
+      {
+        title: "Introduction to Deep Learning",
+        domain: "Deep Learning",
+        certificateUrl: "/portfolio/assets/certificates/Deep%20Learning.pdf",
+      },
+      {
+        title: "Introduction to Natural Language Processing",
+        domain: "NLP",
+        certificateUrl: "/portfolio/assets/certificates/Natural%20Language%20Processing.pdf",
+      },
+      {
+        title: "Introduction to Data Science",
+        domain: "Data Science",
+        certificateUrl: "/portfolio/assets/certificates/Data%20Science.pdf",
+      },
+      {
+        title: "Introduction to Robotic Process Automation",
+        domain: "RPA",
+        certificateUrl: "/portfolio/assets/certificates/Robotic%20Process%20Automation.pdf",
+      },
+      {
+        title: "Computer Vision 101",
+        domain: "Vision",
+        certificateUrl: "/portfolio/assets/certificates/Computer%20Vision%20101.pdf",
+      },
     ],
   },
   {
     issuer: "IBM",
     badge: "2022 & 2026 · Cloud, Data & Docker",
     items: [
-      { title: "Docker Essentials: A Developer Introduction (2026)", domain: "Containers" },
-      { title: "IBM Cloud Essentials V3 (2022)", domain: "Cloud" },
-      { title: "SQL and Relational Databases 101 (2022)", domain: "Databases" },
-      { title: "Introduction to Cloud (2022)", domain: "Cloud" },
+      {
+        title: "Docker Essentials: A Developer Introduction (Nov 2026)",
+        domain: "Containers",
+        certificateUrl: "/portfolio/assets/certificates/IBMDesign20261130-21.pdf",
+      },
+      {
+        title: "IBM Cloud Essentials V3 (2022)",
+        domain: "Cloud",
+        certificateUrl: "/portfolio/assets/certificates/IBM%20CC0103EN%20Certificate%20_%20IBM%20SkillsBuild%20(2).pdf",
+      },
+      {
+        title: "SQL and Relational Databases 101 (2022)",
+        domain: "Databases",
+        certificateUrl: "/portfolio/assets/certificates/IBM%20DB0101EN%20Certificate%20_%20IBM%20SkillsBuild%20(1).pdf",
+      },
+      {
+        title: "Introduction to Cloud (2022)",
+        domain: "Cloud",
+        certificateUrl: "/portfolio/assets/certificates/IBM%20CC0101EN%20Certificate%20_%20IBM%20SkillsBuild.pdf",
+      },
     ],
   },
   {
     issuer: "Red Hat & IIT Bombay",
     badge: "2025 – 2026 · Systems & Web",
     items: [
-      { title: "Getting Started with Linux Fundamentals (RH104-RHA)", domain: "Linux" },
-      { title: "Bootstrap – Spoken Tutorial Project, IIT Bombay", domain: "Frontend UI" },
+      {
+        title: "Getting Started with Linux Fundamentals (RH104 - RHA Ver. 9.1, Jul 2026)",
+        domain: "Linux",
+        certificateUrl: "/portfolio/assets/certificates/redhat.pdf",
+      },
+      {
+        title: "Bootstrap – Spoken Tutorial Project, IIT Bombay (2025)",
+        domain: "Frontend UI",
+        certificateUrl: "/portfolio/assets/certificates/Abel-Varughese-Bootstrap-Participant-Test-Certificate.pdf",
+      },
     ],
   },
 ];
