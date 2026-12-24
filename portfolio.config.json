@@ -1,0 +1,204 @@
+{
+  "identity": {
+    "name": "Abel K Varughese",
+    "barTitle": "ABEL K VARUGHESE",
+    "terminalUser": "abel",
+    "domain": "abelkv.dev",
+    "tagline": "ai/ml, full-stack systems, cloud platforms.",
+    "github": "abel-kv",
+    "storagePrefix": "abel-portfolio"
+  },
+  "about": {
+    "bio": "Final-year Integrated MCA student at Saintgits College of Engineering (Autonomous), Kottayam (CGPA: 8.21) with a strong foundation in software development, databases, and applied AI. Experienced in building full-stack platforms, ML/NLP models, and interactive BI dashboards across three industry internships.",
+    "extra": "Kottayam, Kerala · Integrated MCA (2022–2027) · Available for immediate joining"
+  },
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:abelkvarughese100@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/abel-kv"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abel-k-varughese"
+    },
+    {
+      "label": "Resume PDF",
+      "url": "/site/assets/resume.pdf"
+    }
+  ],
+  "work": [
+    {
+      "when": "06/2026 · 10 days",
+      "title": "Data Analyst Intern",
+      "org": "NextGen Pro Innovations and Edupark Pvt Ltd",
+      "where": "Cochin, Kerala",
+      "desc": "Completed a 10-day intensive internship in Data Analysis (Cert. NGP-2026-0428). Performed data cleaning, transformation, and exploratory analysis in Python, and designed interactive Power BI and Tableau dashboards to translate raw operational datasets into executive business intelligence.",
+      "url": "/site/assets/certificates/Abel_K_Varughese___Certificate.pdf"
+    },
+    {
+      "when": "06/2025 · 10 days",
+      "title": "Data Science Intern",
+      "org": "NextGen Pro Innovations and Edupark Pvt Ltd",
+      "where": "Cochin, Kerala",
+      "desc": "Completed a 10-day Data Science internship (Cert. CER/2023/EKM/25/49). Developed and trained NLP-based conversational chatbot applications, built image object detection models to classify visual targets, and executed end-to-end model training, evaluation, and deployment workflows.",
+      "url": "/site/assets/certificates/Datascienceintership.pdf"
+    },
+    {
+      "when": "06/2024 – 07/2024",
+      "title": "AI/ML Intern",
+      "org": "Srishti Innovative Computer Systems",
+      "where": "Technopark, Trivandrum",
+      "desc": "Completed a 3-week intensive internship in Python, AI & ML (Reg. SIAC3283). Built Python-based machine learning models covering data preprocessing, feature engineering, model evaluation, and supervised learning algorithms for real-world AI problem statements.",
+      "url": "/site/assets/certificates/Aimlintership.pdf"
+    },
+    {
+      "when": "2022 – 2027",
+      "title": "Integrated MCA (CGPA 8.21)",
+      "org": "Saintgits College of Engineering (Autonomous)",
+      "where": "Kottayam, Kerala · KTU",
+      "desc": "Final-year Integrated Master of Computer Applications student specializing in software development, data structures, OOP, relational & NoSQL databases, machine learning, and system design. Previous: Class XII (86%) & Class X (80.8%) at Citadel Residential School, Ranni."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Orcus",
+      "tag": "Cloud IDE · FastAPI & React",
+      "desc": "AI-native cloud development platform with Git repository hosting, isolated browser workspaces, and a Monaco-powered cloud IDE.",
+      "long": "Orcus eliminates the friction of switching between local setups, Git hosts, and disconnected AI tools. Built with FastAPI, React, TypeScript, and SQLite, it delivers Git repository hosting, isolated browser workspaces, JWT authentication, and a Monaco-powered cloud IDE with an integrated multi-language code runner and terminal. Its unified AI gateway (Groq, Gemini, OpenAI, Ollama) provides repository-aware chat, reviewable diff proposals, and an AI project runner that inspects repo manifests, generates a multi-service execution plan, installs dependencies, and streams live per-service logs with AI-assisted failure diagnosis.",
+      "githubRepo": "Orcus",
+      "shots": [
+        "shots/orcus.jpg"
+      ],
+      "stack": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Monaco",
+        "JWT",
+        "Groq · Gemini · OpenAI · Ollama"
+      ],
+      "url": "https://github.com/abel-kv/Orcus"
+    },
+    {
+      "name": "TrustMed",
+      "tag": "Telemedicine · AI & Security",
+      "desc": "AI-assisted telemedicine platform with role-based access control, automated scheduling, and a SHA-256 medical record trail.",
+      "long": "TrustMed addresses fragmented clinical access and weak auditability in healthcare records. It connects patients and healthcare professionals through an AI-assisted diagnostic triage workflow, interactive clinical dashboards, and automated appointment scheduling. Every medical record update is anchored to a blockchain-backed audit trail using SHA-256 hashing for tamper-evident integrity, protected by strict role-based access control (RBAC) across patient, clinician, and admin tiers.",
+      "githubRepo": "TrusMed",
+      "shots": [
+        "shots/trustmed.jpg"
+      ],
+      "stack": [
+        "React",
+        "SHA-256",
+        "AI Diagnostics",
+        "RBAC",
+        "Dashboards",
+        "Automated Scheduling"
+      ],
+      "url": "https://github.com/abel-kv/TrusMed"
+    },
+    {
+      "name": "Trace-Fund",
+      "tag": "FinTech · Blockchain & Fraud AI",
+      "desc": "Programmable public fund disbursement system with smart contracts, graph-based fraud detection, and RBI e-Rupee (CBDC) alignment.",
+      "long": "Trace-Fund brings programmable accountability to public welfare and grant disbursements. It issues public funds as programmable tokens governed by smart contracts that automatically approve or reject spending based on verified vendors and approved categories such as food and medicine. A graph-based fraud detection layer analyzes wallet transaction flows in near real time to flag layering and mule-account patterns, while a public transparency dashboard reports category-wise fund utilization without exposing beneficiary identities—aligned with the RBI e-Rupee (CBDC) pilot concept.",
+      "githubRepo": "TraceFund",
+      "shots": [
+        "shots/tracefund.jpg"
+      ],
+      "stack": [
+        "Blockchain",
+        "Smart Contracts",
+        "Graph Fraud Detection",
+        "React",
+        "Node.js",
+        "CBDC / RBI e-Rupee"
+      ],
+      "url": "https://github.com/abel-kv/TraceFund.git"
+    },
+    {
+      "name": "RANS",
+      "tag": "Crisis Tech · Full-Stack",
+      "desc": "Rapid Aid Network System — emergency response coordination platform for request routing and real-time resource allocation.",
+      "long": "Rapid Aid Network System (RANS) is an emergency management and crisis coordination platform built to connect verified aid providers with individuals in urgent need. It features a structured relational data model for categorizing emergency supplies and requests, an automated request routing and dispatch workflow engine, and real-time resource allocation visibility so responders can prioritize critical shortages during disasters.",
+      "githubRepo": "Rapid-Aid-network-System-RANS-",
+      "shots": [
+        "shots/rans.jpg"
+      ],
+      "stack": [
+        "Web Architecture",
+        "SQL",
+        "Workflow Automation",
+        "Real-Time Allocation"
+      ],
+      "url": "https://github.com/abel-kv/Rapid-Aid-network-System-RANS-"
+    }
+  ],
+  "talks": [
+    {
+      "name": "Red Hat Linux Fundamentals (RH104)",
+      "place": "Red Hat Training · Ver. 9.1",
+      "when": "Jul 2026",
+      "lat": 9.59,
+      "lon": 76.52,
+      "desc": "Completed Red Hat Training: Getting Started with Linux Fundamentals (RH104 - RHA) Ver. 9.1 (16 credit hours), covering Linux CLI navigation, file permissions, process management, and system administration basics.",
+      "url": "/site/assets/certificates/redhat.pdf",
+      "photos": [
+        "photos/redhat.jpg"
+      ]
+    },
+    {
+      "name": "IBM Docker Essentials",
+      "place": "IBM Skills Network",
+      "when": "Nov 2026",
+      "lat": 9.93,
+      "lon": 76.26,
+      "desc": "Completed IBM's Docker Essentials: A Developer Introduction, covering container lifecycles, Dockerfiles, multi-stage image builds, and portable runtime environments.",
+      "url": "/site/assets/certificates/IBMDesign20261130-21.pdf",
+      "photos": [
+        "photos/ibm-docker.jpg"
+      ]
+    },
+    {
+      "name": "Infosys AI, ML, NLP & Vision Suite",
+      "place": "Infosys Springboard",
+      "when": "2024",
+      "lat": 12.97,
+      "lon": 77.59,
+      "desc": "Earned 6 Infosys certifications: Introduction to Artificial Intelligence, Introduction to Deep Learning, Introduction to Natural Language Processing, Introduction to Data Science, Introduction to Robotic Process Automation (RPA), and Computer Vision 101.",
+      "url": "/site/assets/certificates/Artificial%20Intelligence.pdf",
+      "photos": [
+        "photos/infosys-ai.jpg"
+      ]
+    },
+    {
+      "name": "IBM Cloud & SQL + IIT Bombay Bootstrap",
+      "place": "IBM & IIT Bombay",
+      "when": "2022 – 2025",
+      "lat": 19.07,
+      "lon": 72.87,
+      "desc": "Earned IBM Cloud Essentials V3, SQL and Relational Databases 101, Introduction to Cloud (2022), and IIT Bombay Spoken Tutorial Bootstrap Training (2025).",
+      "url": "/site/assets/certificates/IBM%20DB0101EN%20Certificate%20_%20IBM%20SkillsBuild%20(1).pdf",
+      "photos": [
+        "photos/ibm-sql.jpg"
+      ]
+    }
+  ],
+  "wallRepos": [],
+  "siteStack": [
+    {
+      "name": "Vanilla JS",
+      "via": "zero-build frontend"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "intro + contribution ink"
+    }
+  ]
+}

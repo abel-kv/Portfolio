@@ -1,0 +1,82 @@
+{
+ "files": [
+  {
+   "repo": "abel-kv",
+   "path": "src/identity/abel.ts",
+   "sha": "0000001",
+   "lang": "js",
+   "firstLine": 1,
+   "url": "https://github.com/abel-kv",
+   "lines": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "const ROLE = \"AI/ML ENGINEER & FULL-STACK DEVELOPER\";",
+    "",
+    "export const engineer = {",
+    "  name: \"Abel K Varughese\",",
+    "  role: \"AI/ML Engineer & Full-Stack Developer\",",
+    "  location: \"Kottayam, Kerala, India\",",
+    "  education: \"Integrated MCA (2022-2027) · Saintgits · 8.21 CGPA\",",
+    "  internships: [",
+    "    \"Data Analyst Intern @ NextGen Pro (Power BI, Tableau, Python)\",",
+    "    \"Data Science Intern @ NextGen Pro (NLP Chatbots, Object Detection)\",",
+    "    \"AI/ML Intern @ Srishti Innovative (Supervised ML Pipelines)\",",
+    "  ],",
+    "  builds: [\"Orcus\", \"TrustMed\", \"Trace-Fund\", \"RANS\"],",
+    "};"
+   ]
+  },
+  {
+   "repo": "orcus",
+   "path": "backend/ai_gateway.py",
+   "sha": "0000002",
+   "lang": "py",
+   "firstLine": 1,
+   "url": "https://github.com/abel-kv/Orcus",
+   "lines": [
+    "from fastapi import FastAPI, Depends",
+    "",
+    "PROVIDERS = (\"groq\", \"gemini\", \"openai\", \"ollama\")",
+    "",
+    "async def run_project_manifest(repo_id: str, provider: str = \"gemini\"):",
+    "    plan = await analyze_manifests(repo_id, providers=PROVIDERS)",
+    "    workspace = await isolate_browser_workspace(repo_id)",
+    "    return stream_service_logs(workspace, plan, diagnose_with=provider)"
+   ]
+  },
+  {
+   "repo": "trustmed",
+   "path": "src/security/ledger.ts",
+   "sha": "0000003",
+   "lang": "js",
+   "firstLine": 1,
+   "url": "https://github.com/abel-kv/TrusMed",
+   "lines": [
+    "export async function appendMedicalRecord(prevHash: string, payload: RecordPayload) {",
+    "  const digest = await sha256(`${prevHash}:${JSON.stringify(payload)}`);",
+    "  return { ...payload, prevHash, hash: digest, verified: true };",
+    "}"
+   ]
+  },
+  {
+   "repo": "trace-fund",
+   "path": "src/fraud/graph.ts",
+   "sha": "0000004",
+   "lang": "js",
+   "firstLine": 1,
+   "url": "https://github.com/abel-kv/TraceFund",
+   "lines": [
+    "export function detectLayering(edges: WalletEdge[], threshold = 0.82) {",
+    "  return edges",
+    "    .filter((edge) => edge.hopVelocity >= threshold && !edge.verifiedVendor)",
+    "    .map((edge) => ({ wallet: edge.to, flag: \"MULE_PATTERN\", risk: \"HIGH\" }));",
+    "}"
+   ]
+  }
+ ]
+}
