@@ -10,6 +10,11 @@
 <link rel="stylesheet" href="editor.css">
 </head>
 <body>
+<div class="view-switch" role="group" aria-label="Portfolio view mode">
+  <button type="button" class="vs-btn is-active" data-view="developer">developer</button>
+  <button type="button" class="vs-btn" data-view="standard">standard</button>
+</div>
+
 <main class="stage">
   <header class="frame-top">
     <a class="brand" href="/" data-tip="back to the intro"><svg viewBox="0 0 88 80" aria-hidden="true"><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg><span>abelkv.dev</span></a>
@@ -41,7 +46,11 @@
   </div>
   <div class="desk" aria-hidden="true"></div>
 </main>
+
+<section id="standard-view" class="std-view" hidden aria-label="Standard portfolio view"></section>
+
 <canvas class="overlay" aria-hidden="true"></canvas>
 <script type="module" src="editor.js"></script>
+<script type="module" src="standard.js"></script>
 </body>
 </html>
