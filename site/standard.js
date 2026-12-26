@@ -26,16 +26,109 @@ function projectParagraphs(project) {
   return lines.join(" ");
 }
 
-function initSculptureStage() {
-  const track = document.getElementById("stdSculptTrack");
-  const canvas = document.getElementById("stdHeroCanvas");
-  if (!track || !canvas) return;
+const PROJECT_LAYERS = {
+  orcus: ["ui", "api", "aiml", "sec", "data", "docker"],
+  trustmed: ["ui", "api", "aiml", "sec", "bi", "data"],
+  "trace-fund": ["ui", "api", "aiml", "sec", "bi", "data"],
+  rans: ["ui", "api", "bi", "data", "docker"],
+};
+
+const LAYER_LABELS_MAP = {
+  ui: "UI",
+  api: "API",
+  aiml: "AI/ML",
+  sec: "Security",
+  bi: "Analytics & BI",
+  data: "Data",
+  docker: "Docker",
+};
+
+function initExplodedStack() {
+  const track = document.getElementById("stdStackTrack");
+  const readout = document.getElementById("stdStackReadout");
+  const summary = document.getElementById("stdActiveSummary");
+  const layerBtns = [...stdRoot.querySelectorAll(".std-layer-btn")];
+  const planes = [...stdRoot.querySelectorAll(".std-plane")];
+  const projectCards = [...stdRoot.querySelectorAll(".std-project-card")];
+  if (!track) return;
+
+  const LAYER_COLORS = {
+    ui: "#38bdf8",
+    api: "#a78bfa",
+    aiml: "#f472b6",
+    sec: "#fb7185",
+    bi: "#fb923c",
+    data: "#34d399",
+    docker: "#fbbf24",
+  };
+
+  const LAYER_SUMMARIES = {
+    all: "Showing all 7 layers",
+    ui: "Lit: UI (React, TypeScript, Monaco)",
+    api: "Lit: API (FastAPI, Node.js, REST / WS)",
+    aiml: "Lit: AI/ML (Groq, Gemini, AI Triage, Fraud Graph)",
+    sec: "Lit: Security (JWT, RBAC, SHA-256, Smart Contracts)",
+    bi: "Lit: Analytics & BI (Power BI, Tableau, Dashboards)",
+    data: "Lit: Data (SQLite, SQL, Blockchain Ledger)",
+    docker: "Lit: Docker (Containers, Compose, Linux)",
+  };
+
+  let activeLayer = "all";
+  document.body.dataset.stackActive = "all";
+
+  function setActiveLayer(layer) {
+    activeLayer = activeLayer === layer && layer !== "all" ? "all" : layer;
+    document.body.dataset.stackActive = activeLayer;
+    document.documentElement.style.setProperty(
+      "--active-glow",
+      LAYER_COLORS[activeLayer] || "#f3f1ec",
+    );
+    if (summary) summary.textContent = LAYER_SUMMARIES[activeLayer] || LAYER_SUMMARIES.all;
+
+    layerBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === activeLayer));
+    });
+
+    planes.forEach((plane) => {
+      plane.classList.toggle(
+        "is-active",
+        activeLayer !== "all" && plane.dataset.layer === activeLayer,
+      );
+    });
+
+    projectCards.forEach((proj) => {
+      const layers = (proj.dataset.layers || "").split(",");
+      const lit = activeLayer !== "all" && layers.includes(activeLayer);
+      proj.classList.toggle("is-lit", lit);
+      proj.style.setProperty("--lit-color", LAYER_COLORS[activeLayer] || "#f3f1ec");
+
+      proj.querySelectorAll(".std-layer-tag").forEach((tag) => {
+        tag.classList.toggle("is-match", lit && tag.dataset.tag === activeLayer);
+      });
+    });
+  }
+
+  layerBtns.forEach((btn) => btn.addEventListener("click", () => setActiveLayer(btn.dataset.filter)));
+  planes.forEach((plane) => {
+    const select = () => setActiveLayer(plane.dataset.layer);
+    plane.addEventListener("click", select);
+    plane.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
+      }
+    });
+  });
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let targetProgress = 0;
-  let currentProgress = 0;
+  let targetScroll = 0;
+  let currentScroll = 0;
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+  let currentTiltX = 0;
+  let currentTiltY = 0;
 
-  function computeProgress() {
+  function computeScroll() {
     const rect = track.getBoundingClientRect();
     const total = Math.max(1, rect.height - window.innerHeight);
     return Math.min(1, Math.max(0, -rect.top / total));
@@ -44,195 +137,45 @@ function initSculptureStage() {
   window.addEventListener(
     "scroll",
     () => {
-      targetProgress = computeProgress();
+      targetScroll = computeScroll();
     },
     { passive: true },
   );
-  targetProgress = computeProgress();
-  currentProgress = targetProgress;
+  targetScroll = computeScroll();
+  currentScroll = targetScroll;
 
-  import("https://unpkg.com/three@0.170.0/build/three.module.js")
-    .then((THREE) => {
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.2;
+  const stage = track.querySelector(".std-stack-stage");
+  if (stage && !reduced) {
+    stage.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = stage.getBoundingClientRect();
+        targetTiltX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetTiltY = ((e.clientY - rect.top) / rect.height - 0.5) * -2;
+      },
+      { passive: true },
+    );
+    stage.addEventListener("pointerleave", () => {
+      targetTiltX = 0;
+      targetTiltY = 0;
+    });
+  }
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-      const BASE_Z = 6.6;
-      const PUSH_Z = 3.1;
-      camera.position.set(0, 0.15, BASE_Z);
+  function animateStack() {
+    if (document.body.classList.contains("is-standard")) {
+      const ease = reduced ? 1 : 0.11;
+      currentScroll += (targetScroll - currentScroll) * ease;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.42));
-
-      const keyLight = new THREE.DirectionalLight(0xf6f3ea, 2.5);
-      keyLight.position.set(4, 5.5, 4.5);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0x7dd3fc, 1.15);
-      rimLight.position.set(-4.5, -2.5, -3.5);
-      scene.add(rimLight);
-
-      const sculpture = new THREE.Group();
-
-      const alloyMat = new THREE.MeshStandardMaterial({
-        color: 0xe6e2d8,
-        metalness: 0.72,
-        roughness: 0.28,
-      });
-
-      const darkSteelMat = new THREE.MeshStandardMaterial({
-        color: 0x2b303a,
-        metalness: 0.85,
-        roughness: 0.35,
-      });
-
-      const ringInner = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.045, 16, 96), alloyMat);
-      ringInner.rotation.x = Math.PI * 0.25;
-      sculpture.add(ringInner);
-
-      const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.025, 12, 120), darkSteelMat);
-      ringOuter.rotation.y = Math.PI * 0.35;
-      sculpture.add(ringOuter);
-
-      const coreWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.76, 1),
-        new THREE.MeshBasicMaterial({ color: 0xf3f1ec, wireframe: true, transparent: true, opacity: 0.28 })
-      );
-      sculpture.add(coreWire);
-
-      const coreSolid = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), alloyMat);
-      sculpture.add(coreSolid);
-
-      const nodeGroup = new THREE.Group();
-      const nodeCoords = [
-        [0, 1.25, 0],
-        [1.05, 0.45, 0.55],
-        [-1.05, 0.35, -0.45],
-        [0.65, -0.95, -0.65],
-        [-0.7, -0.85, 0.7],
-        [0, 0.1, 1.25],
-        [0.15, -0.15, -1.2],
-      ];
-
-      const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
-      const nodeVectors = nodeCoords.map(([x, y, z], idx) => {
-        const mesh = new THREE.Mesh(nodeGeo, idx === 0 ? alloyMat : darkSteelMat);
-        mesh.position.set(x, y, z);
-        nodeGroup.add(mesh);
-        return new THREE.Vector3(x, y, z);
-      });
-
-      const edgePairs = [
-        [0, 1], [0, 2], [0, 5], [1, 3], [1, 5],
-        [2, 4], [2, 6], [3, 4], [3, 6], [4, 5], [5, 6],
-      ];
-      const edgePositions = [];
-      for (const [a, b] of edgePairs) {
-        edgePositions.push(...nodeVectors[a].toArray(), ...nodeVectors[b].toArray());
-      }
-      const edgeGeo = new THREE.BufferGeometry();
-      edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePositions, 3));
-      const edges = new THREE.LineSegments(
-        edgeGeo,
-        new THREE.LineBasicMaterial({ color: 0xf3f1ec, transparent: true, opacity: 0.45 })
-      );
-      nodeGroup.add(edges);
-      sculpture.add(nodeGroup);
-
-      const texCanvas = document.createElement("canvas");
-      texCanvas.width = 2048;
-      texCanvas.height = 160;
-      const ctx = texCanvas.getContext("2d");
-      ctx.clearRect(0, 0, texCanvas.width, texCanvas.height);
-      ctx.fillStyle = "rgba(243, 241, 236, 0.85)";
-      ctx.font = "600 44px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.textBaseline = "middle";
-      const tokens = ["{ AST }", "  //  ", "fn main()", "  ·  ", "0x7F", "  ·  ", "</>", "  ·  ", "λx.x", "  ·  "];
-      let x = 24;
-      while (x < texCanvas.width) {
-        const tok = tokens[Math.floor(x / 180) % tokens.length];
-        ctx.fillText(tok, x, texCanvas.height / 2);
-        x += ctx.measureText(tok).width + 36;
-      }
-      const syntaxTex = new THREE.CanvasTexture(texCanvas);
-      syntaxTex.wrapS = THREE.RepeatWrapping;
-      syntaxTex.wrapT = THREE.ClampToEdgeWrapping;
-      syntaxTex.repeat.set(2, 1);
-
-      const syntaxBand = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.92, 1.92, 0.24, 96, 1, true),
-        new THREE.MeshBasicMaterial({
-          map: syntaxTex,
-          transparent: true,
-          opacity: 0.72,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })
-      );
-      syntaxBand.rotation.z = 0.22;
-      sculpture.add(syntaxBand);
-
-      scene.add(sculpture);
-
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(1, rect.width);
-        const h = Math.max(1, rect.height);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-      }
-      resize();
-      window.addEventListener("resize", resize, { passive: true });
-
-      const pointer = { x: 0, y: 0 };
-      if (!reduced) {
-        window.addEventListener(
-          "pointermove",
-          (e) => {
-            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-            pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-          },
-          { passive: true },
-        );
-      }
-
-      function render() {
-        if (document.body.classList.contains("is-standard")) {
-          currentProgress = reduced
-            ? targetProgress
-            : currentProgress + (targetProgress - currentProgress) * 0.12;
-
-          document.documentElement.style.setProperty("--sculpt-scroll", currentProgress.toFixed(4));
-
-          camera.position.z = BASE_Z - currentProgress * PUSH_Z;
-          camera.position.y = 0.15 + (currentProgress - 0.5) * -0.4;
-
-          sculpture.rotation.y = currentProgress * Math.PI * 1.1 + pointer.x * 0.28;
-          sculpture.rotation.x = (currentProgress - 0.5) * 0.32 - pointer.y * 0.16;
-
-          ringInner.rotation.z = currentProgress * Math.PI * 1.5;
-          ringOuter.rotation.x = currentProgress * Math.PI * 0.9;
-          coreSolid.rotation.y = -currentProgress * Math.PI * 2;
-          syntaxBand.rotation.y = currentProgress * Math.PI * 1.35;
-
-          const spread = 1 + currentProgress * 0.22;
-          nodeGroup.scale.setScalar(spread);
-
-          renderer.render(scene, camera);
-        }
-        requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-    })
-    .catch(() => {});
+      document.documentElement.style.setProperty("--stack-scroll", currentScroll.toFixed(4));
+      document.documentElement.style.setProperty("--tilt-x", currentTiltX.toFixed(4));
+      document.documentElement.style.setProperty("--tilt-y", currentTiltY.toFixed(4));
+      if (readout) readout.textContent = `Explode: ${Math.round(currentScroll * 100)}%`;
+    }
+    requestAnimationFrame(animateStack);
+  }
+  requestAnimationFrame(animateStack);
 }
 
 function initScrollAnimations() {
@@ -322,49 +265,197 @@ async function renderStandard() {
           </div>
         </section>
 
-        <div id="stdSculptTrack" class="std-sculpt-track">
-          <section class="std-sculpt-stage" aria-label="Sculptural showcase">
-            <canvas class="std-webgl-bg" id="stdHeroCanvas" aria-hidden="true"></canvas>
-
-            <header class="std-sculpt-topbar">
-              <span class="std-sculpt-mono">About the craft</span>
-              <div class="std-sculpt-emblem" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" />
-                  <path d="M12 3a9 9 0 0 1 0 18V3Z" fill="currentColor" opacity="0.7" />
-                </svg>
-              </div>
-              <span class="std-sculpt-mono" style="justify-self: end;">Index 2026</span>
-            </header>
-
-            <p class="std-sculpt-note">
-              Systems conceived as quiet instruments—where latency, intelligence, and
-              full-stack discipline hold the frame without ornament.
-            </p>
-
-            <div class="std-sculpt-spacer" aria-hidden="true"></div>
-
-            <div class="std-sculpt-title">
-              <div class="std-sculpt-mono" style="margin-bottom: 0.6rem;">Selected Works</div>
-              <h2 class="std-sculpt-serif">Monolith<br />Systems</h2>
+        <div id="stdStackTrack" class="std-stack-track">
+          <section class="std-stack-stage" aria-label="Exploded system stack">
+            <div class="std-stack-topbar">
+              <span class="std-stack-mono">System Architecture</span>
+              <span class="std-stack-mono" id="stdStackReadout">Explode: 0%</span>
             </div>
 
-            <a class="std-ripple-cta" href="#std-projects">Inspect builds</a>
+            <div class="std-stack-intro">
+              <div class="std-stack-mono">Scroll to separate · Move cursor to orbit</div>
+              <h2>Exploded<br />Stack</h2>
+              <p>
+                Seven translucent tiers pull apart along a live data bus as you scroll.
+                Select any layer to highlight the projects wired into it.
+              </p>
+              <div class="std-stack-metrics">
+                <span class="std-stack-pill">7 Tiers</span>
+                <span class="std-stack-pill">4 Live Builds</span>
+                <span class="std-stack-pill">Interactive 3D</span>
+              </div>
+            </div>
+
+            <div class="std-viewport-3d">
+              <div class="std-assembly-3d">
+                <div class="std-stack-base" aria-hidden="true"></div>
+                <div class="std-core-spine" aria-hidden="true"></div>
+                <div class="std-bus-rails" aria-hidden="true">
+                  <div class="std-bus-rail r1"><span class="std-bus-pulse"></span></div>
+                  <div class="std-bus-rail r2"><span class="std-bus-pulse"></span></div>
+                  <div class="std-bus-rail r3"><span class="std-bus-pulse"></span></div>
+                  <div class="std-bus-rail r4"><span class="std-bus-pulse"></span></div>
+                </div>
+
+                <div class="std-plane" data-layer="ui" tabindex="0" role="button" aria-label="UI layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>01 / UI</span>
+                    <span>Edge · 60fps</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>IDE &amp; Client Surface</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">React</span><span class="std-plane-chip">TypeScript</span><span class="std-plane-chip">Monaco</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="api" tabindex="0" role="button" aria-label="API layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>02 / API</span>
+                    <span>Gateway · 14ms</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>Auth &amp; Service Routing</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">FastAPI</span><span class="std-plane-chip">Node.js</span><span class="std-plane-chip">JWT / RBAC</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="aiml" tabindex="0" role="button" aria-label="AI/ML layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>03 / AI·ML</span>
+                    <span>Inference</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>LLM Gateway &amp; Graph AI</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">Groq · Gemini</span><span class="std-plane-chip">AI Triage</span><span class="std-plane-chip">Fraud Graph</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="sec" tabindex="0" role="button" aria-label="Security layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>04 / SEC</span>
+                    <span>Trust · Audit</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>RBAC, Hashing &amp; Contracts</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">JWT</span><span class="std-plane-chip">RBAC</span><span class="std-plane-chip">SHA-256</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="bi" tabindex="0" role="button" aria-label="Analytics and BI layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>05 / BI</span>
+                    <span>Insights</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>Telemetry &amp; Dashboards</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">Power BI</span><span class="std-plane-chip">Tableau</span><span class="std-plane-chip">Pandas</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="data" tabindex="0" role="button" aria-label="Data layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>06 / DATA</span>
+                    <span>Storage</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>Relational &amp; Hash Ledger</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">SQLite</span><span class="std-plane-chip">SQL</span><span class="std-plane-chip">Ledger</span>
+                  </div>
+                </div>
+
+                <div class="std-plane" data-layer="docker" tabindex="0" role="button" aria-label="Docker layer">
+                  <div class="std-plane-corners" aria-hidden="true"></div>
+                  <div class="std-plane-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="std-plane-top">
+                    <span class="std-plane-badge"><i class="std-plane-pulse-dot"></i>07 / DOCKER</span>
+                    <span>Runtime · UP</span>
+                  </div>
+                  <div class="std-plane-mid">
+                    <span>Isolated Workspaces</span>
+                    <span class="std-plane-bars"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="std-plane-tools">
+                    <span class="std-plane-chip">Docker</span><span class="std-plane-chip">Compose</span><span class="std-plane-chip">Linux</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="std-layer-index" aria-label="Filter projects by stack layer">
+              <button class="std-layer-btn" style="--layer-color:#f3f1ec" data-filter="all" aria-pressed="true">
+                <span>All Layers</span><span class="std-stack-mono">7/7</span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#38bdf8" data-filter="ui" aria-pressed="false">
+                <span>UI</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#a78bfa" data-filter="api" aria-pressed="false">
+                <span>API</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#f472b6" data-filter="aiml" aria-pressed="false">
+                <span>AI / ML</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#fb7185" data-filter="sec" aria-pressed="false">
+                <span>Security</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#fb923c" data-filter="bi" aria-pressed="false">
+                <span>Analytics &amp; BI</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#34d399" data-filter="data" aria-pressed="false">
+                <span>Data</span><span class="std-dot"></span>
+              </button>
+              <button class="std-layer-btn" style="--layer-color:#fbbf24" data-filter="docker" aria-pressed="false">
+                <span>Docker</span><span class="std-dot"></span>
+              </button>
+            </nav>
           </section>
         </div>
 
         <section id="std-projects" class="std-section">
-          <div class="std-sec-head">
-            <span class="std-eyebrow">01 / Selected Work</span>
-            <h2>Projects</h2>
+          <div class="std-sec-head-row">
+            <div class="std-sec-head">
+              <span class="std-eyebrow">01 / Selected Work</span>
+              <h2>Projects &amp; Layer Coverage</h2>
+            </div>
+            <span class="std-stack-mono" id="stdActiveSummary">Showing all layers</span>
           </div>
           <div class="std-grid-2">
             ${projects
               .map((p, idx) => {
                 const shot = p.images?.[0]?.file || "";
                 const longDesc = projectParagraphs(p) || p.description;
+                const layers = PROJECT_LAYERS[p.repo] || ["ui", "api"];
                 return `
-                  <article class="std-card std-reveal" style="transition-delay:${idx * 70}ms">
+                  <article class="std-card std-project-card std-reveal" data-layers="${layers.join(",")}" style="transition-delay:${idx * 70}ms">
                     ${shot ? `<div class="std-shot"><img src="${esc(shot)}" alt="${esc(p.repo)}" loading="lazy" /></div>` : ""}
                     <div class="std-card-body">
                       <div class="std-card-top">
@@ -375,6 +466,9 @@ async function renderStandard() {
                       <p class="std-card-desc">${esc(longDesc)}</p>
                       <div class="std-chips">
                         ${(p.stack || []).map((s) => `<span>${esc(s)}</span>`).join("")}
+                      </div>
+                      <div class="std-layer-tags">
+                        ${layers.map((l) => `<span class="std-layer-tag" data-tag="${l}">${LAYER_LABELS_MAP[l] || l}</span>`).join("")}
                       </div>
                       <div class="std-card-foot">
                         <a href="${esc(p.url)}" target="_blank" rel="noopener">View Repository →</a>
@@ -481,7 +575,7 @@ async function renderStandard() {
 
     document.getElementById("stdToDev")?.addEventListener("click", () => setView("developer"));
     initScrollAnimations();
-    initSculptureStage();
+    initExplodedStack();
   } catch (err) {
     stdRoot.innerHTML = `<div class="std-shell"><p>Could not load portfolio data.</p></div>`;
   }
