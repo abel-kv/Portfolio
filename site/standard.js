@@ -1,5 +1,3 @@
-import { createWheel } from "./wheel.js";
-
 const VIEW_KEY = "abel-portfolio.view";
 const stdRoot = document.getElementById("standard-view");
 const stageEl = document.querySelector(".stage");
@@ -180,91 +178,6 @@ function initExplodedStack() {
   requestAnimationFrame(animateStack);
 }
 
-function initStandardWheel(content, stack, snapshot) {
-  const host = document.getElementById("stdWheel");
-  if (!host) return;
-
-  const projects = content.projects || [];
-  const wheelItems = [
-    { label: "whoami", tile: "about", target: "#stdHeroSection" },
-    { label: "stack/", tile: "stack", target: "#stdStackTrack" },
-    ...projects.map((p) => ({
-      label: p.repo,
-      src: p.images?.[0]?.file || "",
-      pushed: p.pushed,
-      target: `#std-proj-${p.repo}`,
-    })),
-    { label: "work/", tile: "work", target: "#std-experience" },
-    { label: "talks/", tile: "talks", target: "#std-certs" },
-    { label: "skills/", tile: "themes", target: "#std-skills" },
-  ];
-
-  let scrollingByClick = false;
-  let scrollUnlockTimer = 0;
-
-  const stdWheel = createWheel(host, {
-    items: wheelItems,
-    days: snapshot?.contributions?.days || [],
-    palettes: content.palettes || [],
-    stack,
-    initial: 0,
-    onPick(item) {
-      const el = document.querySelector(item.target);
-      if (!el) return;
-      scrollingByClick = true;
-      clearTimeout(scrollUnlockTimer);
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      scrollUnlockTimer = setTimeout(() => {
-        scrollingByClick = false;
-      }, 750);
-    },
-  });
-
-  host.classList.add("is-in");
-  stdWheel.form();
-
-  let lastIdx = 0;
-  let ticking = false;
-  function syncWheelToScroll() {
-    ticking = false;
-    if (!document.body.classList.contains("is-standard") || scrollingByClick) return;
-    const focusY = window.innerHeight * 0.38;
-    let bestIdx = 0;
-    let bestDist = Infinity;
-
-    wheelItems.forEach((item, idx) => {
-      const el = document.querySelector(item.target);
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      // Distance from section/card to viewport focus line (0 if focusY is inside rect)
-      const dist =
-        focusY >= rect.top && focusY <= rect.bottom
-          ? Math.abs(focusY - (rect.top + Math.min(rect.height, window.innerHeight) * 0.35)) * 0.25
-          : Math.min(Math.abs(rect.top - focusY), Math.abs(rect.bottom - focusY));
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestIdx = idx;
-      }
-    });
-
-    if (bestIdx !== lastIdx) {
-      lastIdx = bestIdx;
-      stdWheel.select(bestIdx);
-    }
-  }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        requestAnimationFrame(syncWheelToScroll);
-        ticking = true;
-      }
-    },
-    { passive: true },
-  );
-}
-
 function initScrollAnimations() {
   const bar = document.getElementById("stdProgress");
   const targets = [...stdRoot.querySelectorAll(".std-reveal")];
@@ -296,14 +209,12 @@ async function renderStandard() {
   if (loaded || !stdRoot) return;
   loaded = true;
   try {
-    const [contentRes, stackRes, snapRes] = await Promise.all([
+    const [contentRes, stackRes] = await Promise.all([
       fetch("content.json"),
       fetch("stack.json").catch(() => null),
-      fetch("/github-snapshot.json").catch(() => null),
     ]);
     const content = await contentRes.json();
     const stack = stackRes && stackRes.ok ? await stackRes.json() : null;
-    const snapshot = snapRes && snapRes.ok ? await snapRes.json() : null;
 
     const bioLines = (content.about?.lines || []).filter(
       (l) => l.trim() && !l.startsWith("# ") && !l.startsWith("["),
@@ -331,7 +242,7 @@ async function renderStandard() {
           </nav>
         </header>
 
-        <section id="stdHeroSection" class="std-hero">
+        <section class="std-hero">
           <div class="std-hero-text">
             <p class="std-eyebrow">AI/ML Engineer &amp; Full-Stack Developer</p>
             <h1 class="std-title">Abel K Varughese</h1>
@@ -544,7 +455,7 @@ async function renderStandard() {
                 const longDesc = projectParagraphs(p) || p.description;
                 const layers = PROJECT_LAYERS[p.repo] || ["ui", "api"];
                 return `
-                  <article id="std-proj-${esc(p.repo)}" class="std-card std-project-card std-reveal" data-layers="${layers.join(",")}" style="transition-delay:${idx * 70}ms">
+                  <article class="std-card std-project-card std-reveal" data-layers="${layers.join(",")}" style="transition-delay:${idx * 70}ms">
                     ${shot ? `<div class="std-shot"><img src="${esc(shot)}" alt="${esc(p.repo)}" loading="lazy" /></div>` : ""}
                     <div class="std-card-body">
                       <div class="std-card-top">
@@ -660,13 +571,11 @@ async function renderStandard() {
           <button type="button" class="std-switch-dev" id="stdToDev">Switch to Developer View →</button>
         </footer>
       </div>
-      <aside id="stdWheel" class="std-wheel wheel" aria-label="Section navigator wheel"></aside>
     `;
 
     document.getElementById("stdToDev")?.addEventListener("click", () => setView("developer"));
     initScrollAnimations();
     initExplodedStack();
-    initStandardWheel(content, stack, snapshot);
   } catch (err) {
     stdRoot.innerHTML = `<div class="std-shell"><p>Could not load portfolio data.</p></div>`;
   }
