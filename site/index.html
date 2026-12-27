@@ -8,14 +8,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/intros/shared/frame.css">
 <link rel="stylesheet" href="editor.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body>
 <div class="view-switch" role="group" aria-label="Portfolio view mode">
@@ -26,65 +18,13 @@
 <main class="stage">
   <header class="frame-top">
     <a class="brand" href="/" data-tip="back to the intro"><svg viewBox="0 0 88 80" aria-hidden="true"><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg><span>abelkv.dev</span></a>
-    <nav class="switch" aria-label="Elsewhere">
-      <button type="button" class="tele-trigger" id="teleTrigger" aria-keyshortcuts="Control+K Meta+K"><span>telescope</span><kbd>ctrl+k</kbd></button>
-      <a href="https://github.com/abel-kv" rel="me">github</a>
-    </nav>
+    <nav class="switch is-solo" aria-label="Elsewhere"><a href="https://github.com/abel-kv" rel="me">github</a></nav>
   </header>
 
   <h1 class="sr-only">abelkv.dev — work, projects, talks and themes.</h1>
 
-  <section class="iso-hub" id="isoHub" aria-label="3D Portfolio Node Map">
-    <div id="nodeMapWrap" class="nodemap-wrap"></div>
-    <div class="nodemap-topbar">
-      <span>HOVER NODE TO HIGHLIGHT · CLICK TO INSPECT</span>
-    </div>
-    <div class="ctrl-dock" id="ctrlDock">
-      <button type="button" class="dock-toggle" id="dockToggle" aria-expanded="true">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>HIDE CONTROLS</span>
-      </button>
-      <div class="dock-panel" id="dockPanel">
-        <button type="button" class="dock-btn" id="dockTeleBtn">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span>Telescope</span>
-          <kbd>Ctrl+K</kbd>
-        </button>
-        <span class="dock-sep" aria-hidden="true"></span>
-        <div class="dock-swatches" role="group" aria-label="Color palette">
-          <button type="button" class="dock-swatch is-active" data-palette="obsidian-gold" title="Champagne &amp; Ice" aria-pressed="true"><span style="background:linear-gradient(135deg,#f0b95e 50%,#38bdf8 50%)"></span></button>
-          <button type="button" class="dock-swatch" data-palette="arctic-cyan" title="Arctic Telemetry" aria-pressed="false"><span style="background:linear-gradient(135deg,#38bdf8 50%,#818cf8 50%)"></span></button>
-          <button type="button" class="dock-swatch" data-palette="copper-lab" title="Anodized Copper" aria-pressed="false"><span style="background:linear-gradient(135deg,#fb923c 50%,#5eead4 50%)"></span></button>
-          <button type="button" class="dock-swatch" data-palette="emerald-rack" title="Emerald Rack" aria-pressed="false"><span style="background:linear-gradient(135deg,#34d399 50%,#38bdf8 50%)"></span></button>
-        </div>
-        <span class="dock-sep" aria-hidden="true"></span>
-        <button type="button" class="dock-btn" id="dockOrbitBtn" aria-pressed="false">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="8" cy="8" rx="6.2" ry="2.8" transform="rotate(-28 8 8)" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-          <span>Orbit</span>
-        </button>
-        <button type="button" class="dock-btn is-active" id="dockBloomBtn" aria-pressed="true">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 4.1L13.5 7.5 9.4 8.9 8 13l-1.4-4.1L2.5 7.5l4.1-1.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-          <span>Bloom</span>
-        </button>
-        <button type="button" class="dock-btn" id="dockResetBtn">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2L3 6.5M3 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Reset</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="editor" aria-label="Object detail page">
-    <div class="drawer-head">
-      <button class="drawer-close" id="drawerClose" type="button" aria-label="Back to 3D node map">← back <kbd>esc</kbd></button>
-      <div class="works-tabs" id="worksTabs" hidden aria-label="Switch project">
-        <button type="button" data-proj="orcus">orcus</button>
-        <button type="button" data-proj="trustmed">trustmed</button>
-        <button type="button" data-proj="trace-fund">trace-fund</button>
-        <button type="button" data-proj="rans">rans</button>
-      </div>
-      <button class="tabline" type="button" aria-expanded="false" aria-controls="tree"><span class="tab-dir">~/Projects</span><span class="tab-file"></span><span class="tab-toggle" aria-hidden="true">↓</span></button>
-    </div>
+  <section class="editor" aria-label="Editor">
+    <button class="tabline" type="button" aria-expanded="false" aria-controls="tree"><span class="tab-dir">~/Projects</span><span class="tab-file"></span><span class="tab-toggle" aria-hidden="true">↓</span></button>
     <nav class="wheel" id="tree" aria-label="Projects, themes and the log"></nav>
     <div class="pane">
       <p class="winbar"></p>
@@ -105,23 +45,6 @@
     <p class="bar-graph" aria-hidden="true"><span class="label span">VISITORS</span><span class="value end"></span><canvas></canvas></p>
   </div>
   <div class="desk" aria-hidden="true"></div>
-
-  <div class="tele" id="telescope" hidden role="dialog" aria-modal="true" aria-label="Telescope fuzzy finder">
-    <div class="tele-backdrop" data-tele-close></div>
-    <div class="tele-box">
-      <div class="tele-head">
-        <span class="tele-prompt">&gt;</span>
-        <input type="text" class="tele-input" id="teleInput" placeholder="Find project, section, theme, or action..." autocomplete="off" spellcheck="false" />
-        <kbd class="tele-esc">esc</kbd>
-      </div>
-      <div class="tele-list" id="teleList" role="listbox"></div>
-      <div class="tele-foot">
-        <span>↑↓ navigate</span>
-        <span>↵ open</span>
-        <span>esc close</span>
-      </div>
-    </div>
-  </div>
 </main>
 
 <section id="standard-view" class="std-view" hidden aria-label="Standard portfolio view"></section>
