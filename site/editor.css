@@ -2449,10 +2449,10 @@ body.is-standard .overlay {
   top: 0;
   height: 100vh;
   display: grid;
-  grid-template-columns: minmax(210px, 1fr) minmax(320px, 500px) minmax(210px, 1fr);
+  grid-template-columns: minmax(170px, 0.9fr) minmax(260px, 400px) minmax(180px, 0.9fr);
   align-items: center;
-  gap: 2rem;
-  padding: 4rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+  gap: 1.25rem;
+  padding: 3.75rem clamp(1rem, 2.5vw, 2rem) 2rem;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -2994,5 +2994,37 @@ body.is-standard[data-stack-active]:not([data-stack-active="all"]) .std-project-
   .std-plane-pulse-dot,
   .std-plane-bars i {
     animation: none !important;
+  }
+}
+
+/* ---- Standard View: Fixed Right-Side Scroll-Spinning Wheel ---- */
+.std-wheel {
+  position: fixed !important;
+  top: 52px;
+  right: 8px;
+  bottom: 18px;
+  width: 210px;
+  z-index: 40;
+  border-left: 0 !important;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.std-wheel.is-in {
+  opacity: 1;
+}
+
+@media (min-width: 1080px) {
+  body.is-standard .std-shell {
+    max-width: min(1160px, calc(100vw - 260px));
+    margin-left: auto;
+    margin-right: 245px;
+  }
+}
+
+@media (max-width: 1079px) {
+  .std-wheel {
+    display: none !important;
   }
 }
