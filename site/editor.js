@@ -89,6 +89,7 @@ let command = null;
 let watch = null;
 let wheel = null;
 let hero = null;
+let nodeMap = null;
 let typingBar = false;
 let typingTerm = false;
 
@@ -122,6 +123,7 @@ function applyTheme(name, remember = false) {
   watch?.recolor();
   wheel?.recolor();
   bar?.recolor();
+  nodeMap?.setPalette({ bg: theme.bg, accent: theme.accent, ink: fg });
   if (remember) {
     try {
       localStorage.setItem(THEME_KEY, currentTheme);
@@ -158,15 +160,17 @@ const items = entries.filter((entry) => !entry.parent).map((entry) =>
 );
 
 const bar = createBar(barHost);
+const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 let seenAt = 0;
 function loadSeen() {
-  if (document.hidden || Date.now() - seenAt < 600e3) return;
+  if (isLocal || document.hidden || Date.now() - seenAt < 600e3) return;
   seenAt = Date.now();
   load("/api/seen")
     .then((data) => bar.setSeen(data))
     .catch(() => {});
 }
 function markSeen() {
+  if (isLocal) return;
   let timer = 0;
   const arm = () => {
     clearTimeout(timer);
@@ -789,6 +793,12 @@ function commandKey(event) {
 
 document.addEventListener("keydown", (event) => {
   if (!event.repeat) watch?.pressKey(event.code, event.shiftKey);
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && booted && !document.body.classList.contains("is-standard")) {
+    event.preventDefault();
+    toggleTelescope();
+    return;
+  }
+  if (teleEl && !teleEl.hidden) return;
   if (event.ctrlKey || event.metaKey || event.altKey || !booted) return;
   if (command !== null) {
     commandKey(event);
@@ -927,4 +937,384 @@ child = null;
 if (!openEntry) {
   const { item } = wheel.current();
   open(item.entry);
+}
+
+/* ---- Neovim Telescope Fuzzy Finder & Tactile 3D Preview Depth ---- */
+const teleEl = $("#telescope");
+const teleInput = $("#teleInput");
+const teleList = $("#teleList");
+const teleTrigger = $("#teleTrigger");
+let teleIndex = 0;
+let teleMatches = [];
+
+function buildTeleItems() {
+  const list = [];
+  for (const entry of entries) {
+    if (entry.kind === "project") {
+      list.push({
+        title: entry.id,
+        sub: entry.data?.description || "Project",
+        kind: "project",
+        run: () => goTo(entry),
+      });
+    } else if (!entry.parent) {
+      list.push({
+        title: entry.label || entry.id,
+        sub: entry.kind === "about" ? "Bio, education & links" : `Open ${entry.label || entry.id}`,
+        kind: entry.kind,
+        run: () => goTo(entry),
+      });
+    }
+  }
+  for (const palette of content.palettes) {
+    list.push({
+      title: `theme: ${palette.name}`,
+      sub: palette.description || "Color scheme",
+      kind: "theme",
+      run: () => applyTheme(key(palette.name)),
+    });
+  }
+  list.push(
+    {
+      title: "Switch to Standard View",
+      sub: "Interactive 3D Exploded Stack & Portfolio",
+      kind: "view",
+      run: () => document.querySelector('.vs-btn[data-view="standard"]')?.click(),
+    },
+    {
+      title: "Open Resume PDF",
+      sub: "/site/assets/resume.pdf",
+      kind: "file",
+      run: () => window.open("/site/assets/resume.pdf", "_blank", "noopener"),
+    },
+    {
+      title: "Toggle Worm",
+      sub: "Wake or rest the terminal worm",
+      kind: "action",
+      run: () => den?.click(),
+    },
+  );
+  return list;
+}
+
+const TELE_ITEMS = buildTeleItems();
+
+function renderTeleList(query = "") {
+  if (!teleList) return;
+  const q = query.trim().toLowerCase();
+  teleMatches = q
+    ? TELE_ITEMS.filter(
+        (it) =>
+          it.title.toLowerCase().includes(q) ||
+          it.sub.toLowerCase().includes(q) ||
+          it.kind.toLowerCase().includes(q),
+      )
+    : TELE_ITEMS;
+  if (teleIndex >= teleMatches.length) teleIndex = Math.max(0, teleMatches.length - 1);
+
+  if (!teleMatches.length) {
+    teleList.innerHTML = `<div class="tele-empty">No matches for "${query.replace(/[<>&"]/g, "")}"</div>`;
+    return;
+  }
+
+  teleList.innerHTML = "";
+  teleMatches.forEach((item, idx) => {
+    const btn = make("button", `tele-item${idx === teleIndex ? " is-selected" : ""}`);
+    btn.type = "button";
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(idx === teleIndex));
+
+    const main = make("span", "tele-item-main");
+    main.append(make("span", "tele-item-title", item.title));
+    main.append(make("span", "tele-item-sub", item.sub));
+    btn.append(main, make("span", "tele-kind", item.kind));
+
+    btn.addEventListener("click", () => {
+      closeTelescope();
+      item.run();
+      if (item.kind !== "theme" && item.kind !== "view" && item.kind !== "file" && item.kind !== "action") {
+        editor?.classList.add("is-open");
+        document.body.classList.add("is-page-open");
+        syncWorksTabs(item.kind === "project" ? item.title : null);
+      }
+    });
+    teleList.append(btn);
+  });
+
+  teleList.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
+}
+
+function openTelescope() {
+  if (!teleEl) return;
+  teleEl.hidden = false;
+  teleIndex = 0;
+  if (teleInput) {
+    teleInput.value = "";
+    renderTeleList("");
+    requestAnimationFrame(() => teleInput.focus());
+  }
+}
+
+function closeTelescope() {
+  if (!teleEl) return;
+  teleEl.hidden = true;
+}
+
+function toggleTelescope() {
+  if (!teleEl) return;
+  if (teleEl.hidden) openTelescope();
+  else closeTelescope();
+}
+
+teleTrigger?.addEventListener("click", openTelescope);
+teleEl?.querySelector("[data-tele-close]")?.addEventListener("click", closeTelescope);
+
+teleInput?.addEventListener("input", () => {
+  teleIndex = 0;
+  renderTeleList(teleInput.value);
+});
+
+teleInput?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeTelescope();
+    return;
+  }
+  if (event.key === "ArrowDown" || (event.ctrlKey && event.key === "n")) {
+    event.preventDefault();
+    if (teleMatches.length) {
+      teleIndex = (teleIndex + 1) % teleMatches.length;
+      renderTeleList(teleInput.value);
+    }
+    return;
+  }
+  if (event.key === "ArrowUp" || (event.ctrlKey && event.key === "p")) {
+    event.preventDefault();
+    if (teleMatches.length) {
+      teleIndex = (teleIndex - 1 + teleMatches.length) % teleMatches.length;
+      renderTeleList(teleInput.value);
+    }
+    return;
+  }
+  if (event.key === "Enter") {
+    event.preventDefault();
+    const chosen = teleMatches[teleIndex];
+    if (chosen) {
+      closeTelescope();
+      chosen.run();
+      if (chosen.kind !== "theme" && chosen.kind !== "view" && chosen.kind !== "file" && chosen.kind !== "action") {
+        editor?.classList.add("is-open");
+        document.body.classList.add("is-page-open");
+        syncWorksTabs(chosen.kind === "project" ? chosen.title : null);
+      }
+    }
+  }
+});
+
+/* ---- Three.js 3D Portfolio Node Map ---- */
+const nodeMapWrap = $("#nodeMapWrap");
+const drawerClose = $("#drawerClose");
+const worksTabs = $("#worksTabs");
+let openPageTimer = 0;
+
+function syncWorksTabs(activeProjId) {
+  if (!worksTabs) return;
+  const isProj = Boolean(activeProjId);
+  worksTabs.hidden = !isProj;
+  if (isProj) {
+    worksTabs.querySelectorAll("button[data-proj]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.proj === activeProjId);
+    });
+  }
+}
+
+worksTabs?.querySelectorAll("button[data-proj]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const entry = entries.find((e) => e.id === btn.dataset.proj);
+    if (entry) {
+      goTo(entry);
+      syncWorksTabs(entry.id);
+    }
+  });
+});
+
+function closeInspector() {
+  clearTimeout(openPageTimer);
+  editor?.classList.remove("is-open");
+  document.body.classList.remove("is-page-open");
+  nodeMap?.setActive(null);
+}
+
+function openInspectorFor(nodeId, immediate = false) {
+  clearTimeout(openPageTimer);
+  if (nodeId === "resume") {
+    window.open("/site/assets/resume.pdf", "_blank", "noopener");
+    nodeMap?.setActive(null);
+    return;
+  }
+  const showPage = () => {
+    editor?.classList.add("is-open");
+    document.body.classList.add("is-page-open");
+  };
+  if (nodeId === "contact") {
+    tabFile.textContent = "/contact";
+    winbar.textContent = "contact.md — Abel K Varughese";
+    buffer.innerHTML = `
+      <div class="contact-card" style="padding:20px 24px;font:400 13px/1.7 'Plex Mono',ui-monospace,monospace;color:var(--ink)">
+        <div style="color:var(--accent);letter-spacing:0.14em;text-transform:uppercase;font-size:11px;margin-bottom:8px">// DIRECT UPLINK · CONTACT</div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:600;color:var(--ink)">Abel K Varughese</h2>
+        <p style="margin:0 0 18px;color:var(--chrome)">AI/ML Engineer &amp; Full-Stack Developer · Kottayam, Kerala · Available for immediate joining</p>
+        <div style="display:grid;gap:10px;max-width:460px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:6px;background:color-mix(in srgb,var(--line) 55%,transparent)">
+            <a href="mailto:abelkvarughese100@gmail.com" style="color:var(--ink);text-decoration:none">abelkvarughese100@gmail.com</a>
+            <button type="button" id="copyEmailBtn" style="border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:transparent;color:var(--accent);padding:4px 9px;border-radius:4px;font:inherit;font-size:11px;cursor:pointer">copy</button>
+          </div>
+          <a href="https://github.com/abel-kv" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dim) 32%,transparent);border-radius:6px;color:var(--ink);text-decoration:none">
+            <span>GitHub · github.com/abel-kv</span><span style="color:var(--accent)">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/abel-k-varughese" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dim) 32%,transparent);border-radius:6px;color:var(--ink);text-decoration:none">
+            <span>LinkedIn · abel-k-varughese</span><span style="color:var(--accent)">↗</span>
+          </a>
+          <a href="/site/assets/resume.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dim) 32%,transparent);border-radius:6px;color:var(--ink);text-decoration:none">
+            <span>Resume PDF</span><span style="color:var(--accent)">↗</span>
+          </a>
+        </div>
+      </div>
+    `;
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn?.addEventListener("click", () => {
+      navigator.clipboard?.writeText("abelkvarughese100@gmail.com");
+      copyBtn.textContent = "copied!";
+      setTimeout(() => {
+        copyBtn.textContent = "copy";
+      }, 1800);
+    });
+    syncWorksTabs(null);
+    nodeMap?.setActive("contact");
+    if (immediate || reduced.matches) showPage();
+    else openPageTimer = setTimeout(showPage, 360);
+    return;
+  }
+  const targetEntry =
+    nodeId === "works"
+      ? entries.find((e) => e.kind === "project")
+      : entries.find((e) => e.id === nodeId) || entries.find((e) => e.kind === nodeId);
+  if (targetEntry) {
+    goTo(targetEntry);
+    syncWorksTabs(targetEntry.kind === "project" ? targetEntry.id : null);
+    nodeMap?.setActive(nodeId);
+    if (immediate || reduced.matches) showPage();
+    else openPageTimer = setTimeout(showPage, 360);
+  }
+}
+
+drawerClose?.addEventListener("click", closeInspector);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && editor?.classList.contains("is-open") && (!teleEl || teleEl.hidden) && command === null) {
+    closeInspector();
+  }
+});
+
+if (nodeMapWrap) {
+  import("./nodemap.js")
+    .then(({ createNodeMap }) => {
+      nodeMap = createNodeMap({
+        container: nodeMapWrap,
+        onSelect: openInspectorFor,
+      });
+    })
+    .catch(() => {});
+}
+
+/* ---- Bottom Control Dock Wiring ---- */
+const dockToggle = $("#dockToggle");
+const dockPanel = $("#dockPanel");
+const dockTeleBtn = $("#dockTeleBtn");
+const dockOrbitBtn = $("#dockOrbitBtn");
+const dockBloomBtn = $("#dockBloomBtn");
+const dockResetBtn = $("#dockResetBtn");
+let dockAutoRotate = false;
+let dockBloom = true;
+
+dockToggle?.addEventListener("click", () => {
+  if (!dockPanel) return;
+  const expanded = dockToggle.getAttribute("aria-expanded") === "true";
+  const next = !expanded;
+  dockToggle.setAttribute("aria-expanded", String(next));
+  dockPanel.hidden = !next;
+  const label = dockToggle.querySelector("span");
+  if (label) label.textContent = next ? "HIDE CONTROLS" : "SHOW CONTROLS";
+});
+
+dockTeleBtn?.addEventListener("click", openTelescope);
+
+document.querySelectorAll(".dock-swatch").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.palette;
+    nodeMap?.setPaletteId(id);
+    document.querySelectorAll(".dock-swatch").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  });
+});
+
+dockOrbitBtn?.addEventListener("click", () => {
+  dockAutoRotate = !dockAutoRotate;
+  dockOrbitBtn.classList.toggle("is-active", dockAutoRotate);
+  dockOrbitBtn.setAttribute("aria-pressed", String(dockAutoRotate));
+  nodeMap?.setAutoRotate(dockAutoRotate);
+});
+
+dockBloomBtn?.addEventListener("click", () => {
+  dockBloom = !dockBloom;
+  dockBloomBtn.classList.toggle("is-active", dockBloom);
+  dockBloomBtn.setAttribute("aria-pressed", String(dockBloom));
+  nodeMap?.setBloomEnabled(dockBloom);
+});
+
+dockResetBtn?.addEventListener("click", () => {
+  dockAutoRotate = false;
+  dockOrbitBtn?.classList.remove("is-active");
+  dockOrbitBtn?.setAttribute("aria-pressed", "false");
+  nodeMap?.setAutoRotate(false);
+  nodeMap?.resetView();
+});
+
+if (!reduced.matches && buffer) {
+  let activeTiltCard = null;
+  buffer.addEventListener(
+    "pointermove",
+    (event) => {
+      const card = event.target instanceof Element ? event.target.closest(".term-shot .frame, .arc-card") : null;
+      if (activeTiltCard && activeTiltCard !== card) {
+        activeTiltCard.style.setProperty("--rx", "0deg");
+        activeTiltCard.style.setProperty("--ry", "0deg");
+      }
+      activeTiltCard = card;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const py = (event.clientY - rect.top) / Math.max(1, rect.height);
+      card.style.setProperty("--rx", `${((0.5 - py) * 5.5).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((px - 0.5) * 6.5).toFixed(2)}deg`);
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    },
+    { passive: true },
+  );
+
+  buffer.addEventListener(
+    "pointerleave",
+    () => {
+      if (activeTiltCard) {
+        activeTiltCard.style.setProperty("--rx", "0deg");
+        activeTiltCard.style.setProperty("--ry", "0deg");
+        activeTiltCard = null;
+      }
+    },
+    { passive: true },
+  );
 }
