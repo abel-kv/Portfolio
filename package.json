@@ -1,11 +1,32 @@
 {
   "name": "abel-portfolio",
   "private": true,
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
-    "dev": "python serve.py 5173",
-    "build": "node scripts/build-data.mjs",
-    "build:github": "node scripts/build-data.mjs --fetch-github",
-    "start": "python serve.py 3000"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5199",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-spring/web": "^9.7.5",
+    "animejs": "^3.2.2",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.20",
+    "motion": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/animejs": "^3.1.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
   }
 }
