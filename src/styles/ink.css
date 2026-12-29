@@ -1,0 +1,77 @@
+/* =====================================================================
+   DIRECTION-AWARE REVEALS, THE INK PORTRAIT AND THE POOL AT THE FOOT
+   ===================================================================== */
+
+/* Going down, things are brushed on from the left. Going back up, they drop open like a hanging scroll, still red. */
+html[data-motion="full"] [data-reveal]:not([data-reveal="in"]) { opacity: 0; }
+html[data-motion="full"] [data-reveal="in"] { animation: 1.05s var(--ease-out) calc(var(--i, 0) * 70ms) backwards; }
+html[data-motion="full"] [data-reveal="in"][data-from="below"] { animation-name: brush-on; }
+html[data-motion="full"] [data-reveal="in"][data-from="above"] { animation-name: hang-down; animation-duration: 0.95s; }
+@keyframes brush-on {
+  from { clip-path: inset(-30px 100% -30px -40px); transform: translate3d(-14px, 30px, 0); }
+  to { clip-path: inset(-140px); transform: none; }
+}
+@keyframes hang-down {
+  from { clip-path: inset(-30px -30px 100% -30px); transform: translate3d(0, -52px, 0) skewY(-1.4deg); color: var(--cinnabar); }
+  55% { color: var(--cinnabar); }
+  to { clip-path: inset(-140px); transform: none; }
+}
+
+/* ---------- the portrait, painted by the WebGL layer into .master-frame ---------- */
+.master { position: relative; height: 230vh; }
+.master-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 60px);
+  max-width: calc(var(--maxw) + var(--pad) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.master-bio {
+  max-width: 44ch;
+  margin-top: 26px;
+  font-size: clamp(16px, 1.25vw, 18.5px);
+  line-height: 1.68;
+  color: #3b3731;
+}
+/* The drawing fades out well inside its frame, so the frame may run past the window and under the words. */
+.master-frame { height: min(116vh, 78vw); margin: -10vh -4vw -10vh -7vw; aspect-ratio: 832 / 1179; }
+html[data-motion="calm"] .master { height: auto; }
+html[data-motion="calm"] .master-stage { position: static; }
+@media (max-width: 860px) {
+  .master { height: auto; padding: 90px 0 40px; }
+  .master-stage { position: static; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .master-frame { order: -1; justify-self: center; height: auto; width: min(112vw, 560px); margin: -30px -6vw -20px; }
+}
+
+/* ---------- the pool of ink the footer stands in ---------- */
+.ink-edge {
+  position: absolute;
+  left: 0;
+  top: -138px;
+  width: 100%;
+  height: 140px;
+  fill: #0b0a0d;
+  pointer-events: none;
+}
+
+/* ---------- nightfall: nobody has moved for a while (see webgl/vigil.ts) ---------- */
+.nightfall { position: fixed; inset: 0; z-index: var(--z-night); pointer-events: none; }
+/* The first touch only wakes the page: it lands here and not on a button nobody can see. */
+.nightfall[data-vigil="dusk"],
+.nightfall[data-vigil="night"],
+.nightfall[data-vigil="dawn"] { pointer-events: auto; }
+.nightfall[data-vigil="dusk"],
+.nightfall[data-vigil="night"] { cursor: none; }
+
+/* The canvas comes out in front of the page while the ink or the dragon has to cover it. */
+.webgl-stage[data-vigil="peep"] { z-index: calc(var(--z-ui) + 1); }
+.webgl-stage[data-vigil="dusk"],
+.webgl-stage[data-vigil="ebb"],
+.webgl-stage[data-vigil="night"],
+.webgl-stage[data-vigil="dawn"] { z-index: calc(var(--z-night) + 1); }

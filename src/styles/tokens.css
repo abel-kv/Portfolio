@@ -1,0 +1,70 @@
+/* =====================================================================
+   NORTHERN BLADE — DESIGN TOKENS
+   Washi paper as primary surface, sumi ink for weight, vermilion seal
+   as the only non-greyscale accent.
+   ===================================================================== */
+
+:root {
+  /* Core palette */
+  --ink-void: #0a0a0c;
+  --ink-soft: #1a1a1d;
+  --ink-smoke: #2a2a2e;
+  --ink-wash: rgba(10, 10, 12, 0.72);
+
+  --washi: #f3eee3;
+  --washi-pure: #f8f4ea;
+  --washi-dim: #e9e2d2;
+  --washi-shadow: #d8cfbb;
+
+  --stone: #6b655a;
+  --stone-soft: #8a8275;
+
+  --cinnabar: #b8322a;
+  --cinnabar-deep: #8a241e;
+  --cinnabar-soft: rgba(184, 50, 42, 0.14);
+  --cinnabar-stamp: #c33028;
+
+  /* Surfaces */
+  --bg: var(--washi);
+  --panel-dark: var(--ink-void);
+  --panel-dark-wash: rgba(10, 10, 12, 0.86);
+  --panel-light: rgba(248, 244, 234, 0.76);
+
+  /* Lines */
+  --line: rgba(10, 10, 12, 0.08);
+  --line-strong: rgba(10, 10, 12, 0.22);
+  --line-dark: rgba(243, 238, 227, 0.1);
+  --line-dark-strong: rgba(243, 238, 227, 0.22);
+  --line-cinnabar: rgba(184, 50, 42, 0.5);
+
+  /* Typography */
+  --f-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --f-sans: "Inter", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Scale */
+  --maxw: 1360px;
+  --pad: clamp(20px, 4.4vw, 72px);
+
+  /* Easing — ink curves bias toward sudden release, soft settle */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-ink: cubic-bezier(0.74, 0.04, 0.2, 1);
+  --ease-brush: cubic-bezier(0.86, 0, 0.07, 1);
+
+  /* Elevation */
+  --shadow-ink: 0 36px 90px -36px rgba(10, 10, 12, 0.45);
+  --shadow-stamp: 0 2px 0 rgba(10, 10, 12, 0.05);
+  --glow-cinnabar: 0 0 24px rgba(184, 50, 42, 0.25);
+
+  /* z-index */
+  --z-bg: -1;
+  --z-canvas: 1;
+  --z-ui: 10;
+  --z-overlay: 90;
+  --z-ink: 100;
+  --z-night: 110;
+
+  color-scheme: light;
+}
+
