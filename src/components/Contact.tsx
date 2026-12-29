@@ -67,6 +67,15 @@ export function Contact() {
           ))}
         </nav>
         <MotionSwitch />
+        <p className="foot-credit">
+          Dragon adapted from{" "}
+          <a href="https://sketchfab.com/3d-models/chinese-dragon-a5ad5ec06f43461f95bb93e95fe7553b" target="_blank" rel="noreferrer">
+            Chinese dragon
+          </a>{" "}
+          by{" "}
+          <a href="https://sketchfab.com/MAXDESIGN" target="_blank" rel="noreferrer">MAXDESIGN-3D</a>, licensed{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noreferrer">CC BY 4.0</a>.
+        </p>
       </footer>
     </section>
   );

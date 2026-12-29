@@ -617,7 +617,11 @@
 .foot-index { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .foot-index a { padding: 10px 0; font-size: 14px; color: var(--washi); }
 .foot-index a:hover { color: #e0746a; }
-.foot-index a:focus-visible { outline: 2px solid var(--washi); outline-offset: 2px; }
+.foot-index a:focus-visible,
+.foot-credit a:focus-visible { outline: 2px solid var(--washi); outline-offset: 2px; }
+.foot-credit { flex-basis: 100%; margin: 0; font-size: 13px; color: rgba(243, 238, 227, 0.66); }
+.foot-credit a { color: inherit; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.foot-credit a:hover { color: var(--washi); }
 
 /* ---------- the switch that wakes or calms the dragon ---------- */
 .motion-switch {
