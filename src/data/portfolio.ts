@@ -18,6 +18,7 @@ export type Project = {
   shots: string[];
   stack: string[];
   url: string;
+  liveUrl?: string;
 };
 export type Talk = {
   name: string;

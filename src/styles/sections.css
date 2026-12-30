@@ -470,9 +470,17 @@
   font-size: 11px;
   font-family: var(--f-mono);
 }
-.drawer-link {
+.drawer-actions {
   margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+.drawer-link {
   display: inline-flex;
+  align-items: center;
   padding: 12px 20px;
   border-radius: 999px;
   background: var(--cinnabar);
@@ -480,8 +488,102 @@
   width: fit-content;
   font-size: 13.5px;
   font-weight: 500;
-  position: relative;
-  z-index: 2;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.drawer-link--secondary {
+  background: transparent;
+  color: var(--ink-void);
+  border-color: var(--ink-void);
+  transition: background 180ms ease, color 180ms ease;
+}
+.drawer-link--secondary:hover {
+  background: var(--ink-void);
+  color: var(--washi-pure);
+}
+
+.live-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-overlay) + 20);
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.live-preview-modal {
+  width: min(920px, 92vw);
+  height: min(640px, 82vh);
+  background: var(--washi-pure);
+  border: 1px solid var(--ink-void);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+.live-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--washi);
+  border-bottom: 1px solid rgba(10, 10, 12, 0.14);
+}
+.live-preview-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.live-preview-title {
+  font-size: 18px;
+  color: var(--ink-void);
+  white-space: nowrap;
+}
+.live-preview-url {
+  font-size: 11px;
+  color: var(--ink-muted, #6b655c);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.live-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.live-preview-open {
+  font-size: 11px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-void);
+  color: var(--ink-void);
+  text-decoration: none;
+}
+.live-preview-open:hover {
+  background: var(--ink-void);
+  color: var(--washi-pure);
+}
+.live-preview-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-void);
+  background: transparent;
+  color: var(--ink-void);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.live-preview-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #ffffff;
 }
 
 /* ---------- engineering notes ---------- */

@@ -101,7 +101,8 @@
         "Dashboards",
         "Automated Scheduling"
       ],
-      "url": "https://github.com/abel-kv/TrusMed"
+      "url": "https://github.com/abel-kv/TrusMed",
+      "liveUrl": "https://trustmed-o6u9.onrender.com/"
     },
     {
       "name": "Trace-Fund",
@@ -120,7 +121,8 @@
         "Node.js",
         "CBDC / RBI e-Rupee"
       ],
-      "url": "https://github.com/abel-kv/TraceFund.git"
+      "url": "https://github.com/abel-kv/TraceFund.git",
+      "liveUrl": "https://tracefund-3un2.onrender.com/"
     },
     {
       "name": "RANS",
