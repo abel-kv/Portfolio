@@ -1,49 +1,58 @@
-# Abel K Varughese — Personal Portfolio
+# Abel K Varughese — Portfolio
 
-Welcome to my personal portfolio repository! I'm an **Integrated MCA student** with hands-on experience in AI/ML, Data Science, Data Analytics, and Full-Stack Development. I'm passionate about building intelligent systems and modern, user-friendly web applications.
-
-## 🚀 About Me
-- **Current Education:** Integrated MCA at Saintgits College of Engineering, Kottayam, Kerala.
-- **Interests:** Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Full-Stack Development, UI/UX Design.
-- **Email:** abelkvarughese100@email.com
-- **LinkedIn:** [linkedin.com/in/abel-k-varughese](https://linkedin.com/in/abel-k-varughese)
-- **GitHub:** [github.com/abel-kv](https://github.com/abel-kv)
-
-## 💻 Tech Stack
-- **Languages:** Python, TypeScript, JavaScript, C, C++, HTML, CSS, PHP, SQL
-- **Frameworks & Libraries:** React, Vite, Node.js, .NET / ASP.NET, Bootstrap
-- **AI / ML:** Machine Learning, Deep Learning, Natural Language Processing, Computer Vision
-- **Data & BI:** Power BI, Tableau, Pandas, NumPy, Data Analysis
-- **Databases:** MySQL, PostgreSQL, MongoDB, SQL Server
-- **Tools:** Git, Docker, Postman, Vercel
-
-## 📂 Featured Projects
-- **[Rapid Aid Network System (RANS)](https://github.com/abel-kv/RANS.git)** - A comprehensive emergency management system.
-- **[TrustMed](https://github.com/abel-kv/TrusMed)** - A medical record system ensuring data security and transparency.
-- **[CloudCodex — Cloud-Based IDE](https://github.com/abel-kv/CloudCodex)** - A full-stack, browser-based IDE supporting code execution across 11 languages in isolated Docker containers.
-- **[TraceFund](https://github.com/abel-kv/TraceFund.git)** - A transparent and secure fund tracking application that enables clear visibility into financial transactions and allocations.
-
-## 💼 Professional Experience
-- **AI/ML Intern** @ Shristi Innovative
-- **Data Science Intern** @ NextGen Pro
-- **Data Analyst Intern** @ NextGen Pro
-
-## 🏆 Certifications
-- **Infosys:** Intro to NLP & AI, Intro to Robotic Process Automation, Intro to Deep Learning & Data Science, Computer Vision 101.
-- **IBM:** IBM Cloud Essentials V3, SQL and Relational Databases 101, Introduction to Cloud.
-- **IIT Bombay:** Bootstrap Training.
+Personal portfolio for **Abel K Varughese** — Final-year Integrated MCA student at Saintgits College of Engineering (Autonomous), Kottayam (CGPA: 8.21), focused on AI/ML engineering, full-stack systems, and interactive web experiences.
 
 ---
 
-### 🛠️ Running the Portfolio Locally
-This project uses Vite and TanStack Start as a wrapper to serve the standalone portfolio located in `public/portfolio`.
+## About Me
+- **Education:** Integrated MCA (2022–2027), Saintgits College of Engineering (Autonomous), Kottayam, Kerala
+- **Focus Areas:** Applied AI/ML, Full-Stack Web Systems, Cloud Platforms, Data Analytics & BI
+- **Email:** [abelkvarughese100@gmail.com](mailto:abelkvarughese100@gmail.com)
+- **LinkedIn:** [linkedin.com/in/abel-k-varughese](https://www.linkedin.com/in/abel-k-varughese)
+- **GitHub:** [github.com/abel-kv](https://github.com/abel-kv)
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-3. Open `http://localhost:8080/` in your browser.
+---
+
+## Featured Projects
+- **[Orcus](https://github.com/abel-kv/Orcus)** — AI-native cloud development platform with Git repository hosting, isolated browser workspaces, JWT authentication, a Monaco-powered cloud IDE, and a unified AI gateway (Groq, Gemini, OpenAI, Ollama).
+- **[TrustMed](https://github.com/abel-kv/TrusMed)** ([Live Demo](https://trustmed-o6u9.onrender.com/)) — AI-assisted telemedicine platform with role-based access control (RBAC), automated scheduling, and a SHA-256 tamper-evident medical record audit trail.
+- **[Trace-Fund](https://github.com/abel-kv/TraceFund.git)** ([Live Demo](https://tracefund-3un2.onrender.com/)) — Programmable public fund disbursement system with smart contracts, graph-based fraud detection, and RBI e-Rupee (CBDC) alignment.
+- **[RANS — Rapid Aid Network System](https://github.com/abel-kv/Rapid-Aid-network-System-RANS-)** — Emergency response coordination platform for automated request routing and real-time resource allocation.
+
+---
+
+## Experience & Certifications
+- **AI/ML Intern** @ Srishti Innovative
+- **Data Science Intern** @ NextGen Pro
+- **Data Analyst Intern** @ NextGen Pro
+- **Certifications:** Infosys (NLP & AI, RPA, Deep Learning & Data Science, Computer Vision 101), IBM (Cloud Essentials V3, SQL & Relational Databases 101, Intro to Cloud), IIT Bombay (Bootstrap Training).
+
+---
+
+## Architecture & Views
+- **Main Portfolio (`/` · `src/`):** Built with React 18, TypeScript, Vite, Motion, GSAP, Lenis, and Three.js, featuring a slide-over project case-study drawer with an embedded live-site preview modal for TrustMed and Trace-Fund.
+- **Workspace (`/site/`):** Dual-mode **Developer** & **Standard** view switcher:
+  - **Developer View:** Neovim-inspired terminal buffer with project wheel, color scheme switcher, keyboard/mouse hand-skeleton tracking, and command-line navigation.
+  - **Standard View:** Scrollable portfolio featuring an interactive CSS 3D 7-layer Exploded System Stack (`UI`, `API`, `AI/ML`, `Security`, `Analytics & BI`, `Data`, `Docker`), layer-to-project filtering, and a scroll-synchronized side wheel.
+
+---
+
+## Running Locally
+
+### Option 1: Vite Dev Server
+```bash
+npm install
+npm run dev
+```
+
+### Option 2: Production Build & Preview
+```bash
+npm run build
+npm run preview
+```
+
+### Option 3: Static Server (`/site/` & `/intros/`)
+```bash
+python serve.py 5173
+```
+Then open `http://localhost:5173/` in your browser.
