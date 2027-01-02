@@ -18,6 +18,7 @@ Personal portfolio for **Abel K Varughese** — Final-year Integrated MCA studen
 - **[TrustMed](https://github.com/abel-kv/TrusMed)** ([Live Demo](https://trustmed-o6u9.onrender.com/)) — AI-assisted telemedicine platform with role-based access control (RBAC), automated scheduling, and a SHA-256 tamper-evident medical record audit trail.
 - **[Trace-Fund](https://github.com/abel-kv/TraceFund.git)** ([Live Demo](https://tracefund-3un2.onrender.com/)) — Programmable public fund disbursement system with smart contracts, graph-based fraud detection, and RBI e-Rupee (CBDC) alignment.
 - **[RANS — Rapid Aid Network System](https://github.com/abel-kv/Rapid-Aid-network-System-RANS-)** — Emergency response coordination platform for automated request routing and real-time resource allocation.
+- **[BlankSpace](https://github.com/abel-kv/BlankSpace)** ([Live Demo](https://blankspace-ntpx.onrender.com/)) — Visual website builder with ranked template recommendations, Gemini AI discovery, drag-and-drop editing powered by GrapesJS, and a DesignMirror Chrome extension & URL capture studio.
 
 ---
 

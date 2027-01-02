@@ -233,6 +233,64 @@
     "",
     "[Visit](https://github.com/abel-kv/Rapid-Aid-network-System-RANS-)"
    ]
+  },
+  {
+   "repo": "blankspace",
+   "url": "https://github.com/abel-kv/BlankSpace",
+   "liveUrl": "https://blankspace-ntpx.onrender.com/",
+   "description": "Visual website builder with ranked template recommendations, Gemini AI discovery, drag-and-drop editing powered by GrapesJS, and a DesignMirror Chrome extension & URL capture studio.",
+   "tag": "Visual Builder · GrapesJS & Gemini AI",
+   "stars": null,
+   "language": "TypeScript",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": "https://github.com/BlankSpace",
+   "stack": [
+    "TypeScript",
+    "React",
+    "Express",
+    "GrapesJS",
+    "Gemini AI",
+    "Chrome Extension (MV3)",
+    "Vite"
+   ],
+   "images": [
+    {
+     "file": "shots/blankspace.jpg",
+     "source": "shots/blankspace.jpg",
+     "alt": "BlankSpace screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# BlankSpace",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Visual website builder with ranked template recommendations, Gemini AI discovery, drag-and-drop editing powered by GrapesJS, and a DesignMirror Chrome extension & URL capture studio.",
+    "",
+    "BlankSpace is a full-stack visual website builder and design-capture studio",
+    "built with React, TypeScript, Express, Vite, and GrapesJS. It pairs an",
+    "interactive landing workbench with Brand Kit theme swapping, Gemini-powered",
+    "AI discovery across 70+ responsive templates, a drag-and-drop GrapesJS",
+    "visual editor with multi-page navigation sync and version history, and a",
+    "Capture Studio (including an MV3 Chrome extension) that extracts design",
+    "tokens and sanitized HTML/CSS from live websites—complete with one-click",
+    "publishing to /s/<subdomain>, ZIP export, and GitHub Pages/Netlify/Vercel",
+    "deployment.",
+    "",
+    "Built with TypeScript · React · Express · GrapesJS · Gemini AI · Chrome Extension (MV3) · Vite",
+    "",
+    "[Visit](https://github.com/abel-kv/BlankSpace)"
+   ]
   }
  ],
  "palettes": [

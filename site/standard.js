@@ -33,6 +33,7 @@ const PROJECT_LAYERS = {
   trustmed: ["ui", "api", "aiml", "sec", "bi", "data"],
   "trace-fund": ["ui", "api", "aiml", "sec", "bi", "data"],
   rans: ["ui", "api", "bi", "data", "docker"],
+  blankspace: ["ui", "api", "aiml", "sec"],
 };
 
 const LAYER_LABELS_MAP = {
@@ -561,6 +562,7 @@ async function renderStandard() {
                       </div>
                       <div class="std-card-foot">
                         <a href="${esc(p.url)}" target="_blank" rel="noopener">View Repository →</a>
+                        ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" target="_blank" rel="noopener" style="margin-left:14px">Live Site ↗</a>` : ""}
                       </div>
                     </div>
                   </article>

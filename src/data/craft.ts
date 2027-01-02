@@ -50,6 +50,16 @@ export const KATA: Record<string, { gist: string; steps: Step[] }> = {
       { name: "Prioritise", note: "Critical shortages come first" },
     ],
   },
+  BlankSpace: {
+    gist: "Describe a site or capture one live, then edit every block visually.",
+    steps: [
+      { name: "Discover", note: "Ranks 70+ templates via Gemini AI" },
+      { name: "Capture", note: "Extracts tokens & HTML via URL or MV3 extension" },
+      { name: "Theme", note: "Applies global Brand Kits across every page" },
+      { name: "Edit", note: "Drag-and-drop GrapesJS canvas with version history" },
+      { name: "Publish", note: "Deploys to subdomains, ZIP bundles, or GitHub Pages" },
+    ],
+  },
 };
 
 /** Where a skill was put to use. */
@@ -58,6 +68,7 @@ export const PROOF = {
   trustmed: "TrustMed",
   tracefund: "Trace-Fund",
   rans: "RANS",
+  blankspace: "BlankSpace",
   analyst: "Data Analyst internship, 2026",
   science: "Data Science internship, 2025",
   aiml: "AI/ML internship, 2024",
@@ -70,11 +81,12 @@ export const ARSENAL: { group: string; skills: { name: string; proof: ProofId[] 
   {
     group: "Build",
     skills: [
-      { name: "React", proof: ["orcus", "trustmed", "tracefund"] },
-      { name: "TypeScript", proof: ["orcus"] },
+      { name: "React", proof: ["orcus", "trustmed", "tracefund", "blankspace"] },
+      { name: "TypeScript", proof: ["orcus", "blankspace"] },
       { name: "FastAPI", proof: ["orcus"] },
-      { name: "Node.js", proof: ["tracefund"] },
+      { name: "Node.js", proof: ["tracefund", "blankspace"] },
       { name: "Workflow automation", proof: ["rans", "trustmed"] },
+      { name: "GrapesJS & Chrome Ext (MV3)", proof: ["blankspace"] },
     ],
   },
   {
@@ -84,7 +96,7 @@ export const ARSENAL: { group: string; skills: { name: string; proof: ProofId[] 
       { name: "NLP chatbots", proof: ["science", "certs"] },
       { name: "Object detection", proof: ["science", "certs"] },
       { name: "Model evaluation", proof: ["science", "aiml"] },
-      { name: "LLM gateways", proof: ["orcus"] },
+      { name: "LLM gateways", proof: ["orcus", "blankspace"] },
     ],
   },
   {
@@ -101,7 +113,7 @@ export const ARSENAL: { group: string; skills: { name: string; proof: ProofId[] 
     group: "Guard and run",
     skills: [
       { name: "JWT", proof: ["orcus"] },
-      { name: "Role-based access", proof: ["trustmed"] },
+      { name: "Role-based access", proof: ["trustmed", "blankspace"] },
       { name: "SHA-256 audit trail", proof: ["trustmed"] },
       { name: "Smart contracts", proof: ["tracefund"] },
       { name: "Docker", proof: ["certs"] },

@@ -140,6 +140,27 @@
         "Real-Time Allocation"
       ],
       "url": "https://github.com/abel-kv/Rapid-Aid-network-System-RANS-"
+    },
+    {
+      "name": "BlankSpace",
+      "tag": "Visual Builder · GrapesJS & Gemini AI",
+      "desc": "Visual website builder with ranked template recommendations, Gemini AI discovery, drag-and-drop editing powered by GrapesJS, and a DesignMirror Chrome extension & URL capture studio.",
+      "long": "BlankSpace is a full-stack visual website builder and design-capture studio built with React, TypeScript, Express, Vite, and GrapesJS. It pairs an interactive landing workbench with Brand Kit theme swapping, Gemini-powered AI discovery across 70+ responsive templates, a drag-and-drop GrapesJS visual editor with multi-page navigation sync and version history, and a Capture Studio (including an MV3 Chrome extension) that extracts design tokens and sanitized HTML/CSS from live websites—complete with one-click publishing to /s/<subdomain>, ZIP export, and GitHub Pages/Netlify/Vercel deployment.",
+      "githubRepo": "BlankSpace",
+      "shots": [
+        "shots/blankspace.jpg"
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Express",
+        "GrapesJS",
+        "Gemini AI",
+        "Chrome Extension (MV3)",
+        "Vite"
+      ],
+      "url": "https://github.com/abel-kv/BlankSpace",
+      "liveUrl": "https://blankspace-ntpx.onrender.com/"
     }
   ],
   "talks": [
